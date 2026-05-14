@@ -1,0 +1,102 @@
+# A2 — Spatial Risk Assessment of Nocturnal Heat Risk in Phoenix
+
+**Course code:** GEOG70812
+**Student ID:** 14339293
+**Word count:** *<to be filled at submission, target ≤ 2,000 excluding figure captions, numbers in tables, references and data acknowledgements>*
+
+---
+
+## 1. Introduction (~280 words)
+
+- Heat as urban environmental hazard (Oke, 1982; Arnfield, 2003).
+- Phoenix as a desert metropolis exhibiting a thermal-battery effect.
+- **A1 acknowledgement (one explicit sentence):** *"This assessment builds on Assignment 1 (\<author surname\>, 2026), which characterised Phoenix's nocturnal thermal-battery effect using MODIS land-surface temperature; A2 extends that hazard characterisation into a full hazard–exposure–vulnerability risk assessment for heat-vulnerable subgroups."*
+- IPCC AR6 risk framing (Reisinger et al., 2020): Risk = f(H, E, V).
+- Population of concern: heat-vulnerable subgroups (≥65, low-income, outdoor workers).
+- Research question: *Where in Phoenix do nocturnal hazard, exposure, and vulnerability coincide, and which interventions are spatially appropriate?*
+
+## 2. Methodology (~620 words)
+
+### 2.1 Hazard data — building on A1 (~80w)
+
+- MODIS Aqua MYD11A2 v061, night-time mean, **1 May – 30 September 2023** (single-year case-study composite; record summer per Zachariah et al. 2023; standard U.S. Southwest heat-health window per Anderson & Bell 2009). Source / dates / CRS.
+- ESA WorldCover layer used in A1 *not* re-used for A2's exposure denominator (replaced by WorldPop, see § 2.3).
+
+### 2.2 Hazard processing for risk integration — new work (~120w)
+
+- Two-component hazard with VIIRS Black Marble VNP46A2 night-light radiance as anthropogenic-heat proxy (Stathopoulou & Cartalis 2007; Levin et al. 2020).
+- `H_storage` = MODIS LST_norm; `H_anthro` = DNB_norm; `H_idx = max(H_storage, H_anthro)`.
+- Per-tract `lst_coverage_fraction` retained as confidence layer (<30 % flagged low-confidence).
+- F2 distinct from A1: tract-aggregated 3-panel quintile choropleth, not a continuous swipe.
+
+### 2.3 Exposure (~120w)
+
+- Population-weighted density (PWD) computed from WorldPop USA 2020 100 m constrained.
+- `PWD_t = Σ(pop_p × density_p) / Σ pop_p` over 100 m sub-tract pixels with centroid in tract `t`.
+- Cite Stevens et al. 2015; Tatem 2017; Tuholske et al. 2021; Ottensmann 2018; Boterman 2021; Craig 1980.
+- ACS B01003 cross-validation for tract totals (target ±5 %).
+
+### 2.4 Vulnerability (~160w)
+
+| # | Indicator | ACS table | Mechanism |
+|---|---|---|---|
+| V1 | % residents ≥ 65 | B01001 | Reduced thermoregulation (Reid et al. 2009) |
+| V2 | % below 100% poverty | B17001 | Energy burden / AC affordability (Cutter et al. 2003) |
+| V3 | Direct AC if available else **% pre-1980 housing** | S2504 / B25034 | Adaptive-capacity gap (Hayden et al. 2017) |
+| V4 | % outdoor-worker occupation | B24050 | Exposure-recovery deficit (Roelofs & Wegman 2014; Park et al. 2021) |
+
+- All four min-max normalised; `V_idx = mean(V1_norm, V2_norm, V3_norm, V4_norm)`.
+
+### 2.5 Integration, classification, uncertainty, sensitivity (~140w)
+
+- `Risk_t = H_idx × E_idx × V_idx`, rescaled to [0, 1].
+- Quintile classification + dominant-driver categorical map (argmax of normalised components, "mixed" if no driver ≥ 0.4 of summed score).
+- Uncertainty: LST coverage fraction, ACS MOE flags.
+- Sensitivity tests (results in § 4): PCA-vs-equal weights for V; multiplicative-vs-additive aggregation; *(optional, word-count permitting)* gap-filled vs. with-holes hazard; PWD vs. plain ACS÷ALAND.
+
+## 3. Results (~380 words)
+
+- F2 walkthrough: H_storage vs. H_anthro spatial pattern; storage-led vs. anthropogenic-led tract counts.
+- F3 walkthrough: PWD pattern (central core vs. fringe); V composite distribution.
+- F4: composite risk quintile distribution; named top-decile tracts (from `output/priority_intervention_tracts.csv`).
+- F5: dominant-driver mix as % of tracts (H/E/V/mixed).
+- Coverage-fraction caveats inline (e.g., "(n = 78 tracts in top quintile, mean LST coverage = 0.84)").
+
+## 4. Discussion (~360 words)
+
+- Spatial-pattern interpretation (where does the multiplicative product peak?).
+- Agreement / divergence with **Hondula et al. 2014**, **Keith et al. 2021**, **Harlan, Declet-Barreto et al. 2013**.
+- Sensitivity-test results (S1 Jaccard, S2 Spearman ρ, optional S3/S4 numbers from script 08).
+- A1-derived limitation: LST ↔ T_air gap explicitly carried forward.
+- ACS sampling-uncertainty implications (Spielman & Singleton 2015).
+- One sentence: race-via-occupation pathway — V4 captures the structural mechanism through which Hispanic/Latino residents experience elevated heat-mortality risk in Phoenix (Harlan, Declet-Barreto et al. 2013).
+
+## 5. Recommendations (~260 words)
+
+| Dominant driver | Primary intervention | Actor |
+|---|---|---|
+| H-led (storage) | Cool-roof retrofit (F6a top-decile tracts) | Phoenix Office of Heat Response & Mitigation |
+| H-led (anthropogenic) | Targeted urban-form interventions; HVAC efficiency | Office of Heat Response + local utilities |
+| E-led | Heat-warning outreach + overnight cooling resources | City + Maricopa Association of Governments |
+| V-led (pre-1980 housing share) | Weatherisation + AC-installation grants | Maricopa County Public Health + LIHEAP |
+| Mixed / low canopy | Tree-canopy expansion (F6b top-decile tracts) | Phoenix Trees Equity Initiative |
+
+- Named priority tracts from `priority_intervention_tracts.csv`.
+- Brief comparison to Keith et al. 2021 (Phoenix Heat Action Plan): agreement on tree-canopy and cool-roof targets; divergence in spatial granularity.
+
+## 6. Conclusion (~100 words) — 4-beat scientific template
+
+1. **Finding** — one sentence: where the H × E × V product concentrates in Phoenix.
+2. **Scientific contribution** — one sentence: the analytical value of nocturnal-receptor framing combined with PWD-based exposure for a hot-arid city.
+3. **Methodological caveats → research-agenda implications** — one sentence: LST↔T_air gap, ACS uncertainty, single-year temporal frame.
+4. **Policy translation** — one sentence: named actor (Phoenix Office of Heat Response & Mitigation) and named mechanism (driver-disaggregated intervention targeting).
+
+---
+
+## Data acknowledgements (excluded from word count)
+
+See `report/data_acknowledgements.md`.
+
+## References (excluded from word count)
+
+See `report/references.bib`.
