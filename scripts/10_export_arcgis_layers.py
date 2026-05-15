@@ -4,15 +4,26 @@ One file per map, only the columns that figure needs (inputs + classification +
 human-readable label), nothing redundant. Quintile bin columns are pre-computed
 as integers 1..5 so each map can be symbolised via "Unique Values" in one click.
 
-Layers exported (under output/arcgis_pro_layers/):
-  F2a_lst.gpkg                 -- F2(a) MODIS night LST  -- H_idx input
-  F2b_dnb.gpkg                 -- F2(b) VIIRS DNB context -- NOT in H_idx
-  F3a_pwd.gpkg                 -- F3(a) Exposure / population-weighted density
-  F3b_vulnerability.gpkg       -- F3(b) Vulnerability composite + V1..V4 inputs
-  F4_risk.gpkg                 -- F4   Composite risk = H x E x V
-  F5_dominant_driver.gpkg      -- F5   Dominant driver categorical
-  F6a_cool_roof.gpkg           -- F6(a) Cool-roof suitability
-  F6b_tree_canopy.gpkg         -- F6(b) Tree-canopy suitability
+For each layer EXCEPT the F1 Phoenix boundary, two versions are written:
+  output/arcgis_pro_layers/unclipped/   -- full tract polygons (TIGER 2025)
+  output/arcgis_pro_layers/clipped/     -- tract polygons intersected with the
+                                           City of Phoenix boundary
+Both versions preserve all 387 tracts in 1:1 correspondence with the risk
+analysis, with all attribute columns identical. F1 (the Phoenix boundary
+itself) is written only to unclipped/ -- clipping a polygon to itself is a
+no-op.
+
+Layers exported per side:
+  F2a_lst                  -- F2(a) MODIS night LST  -- H_idx input
+  F2b_dnb                  -- F2(b) VIIRS DNB context -- NOT in H_idx
+  F3a_pwd                  -- F3(a) Exposure / population-weighted density
+  F3b_vulnerability        -- F3(b) Vulnerability composite + V1..V4 inputs
+  F4_risk                  -- F4   Composite risk = H x E x V
+  F5_dominant_driver       -- F5   Dominant driver categorical
+  F6a_cool_roof            -- F6(a) Cool-roof suitability
+  F6b_tree_canopy          -- F6(b) Tree-canopy suitability
+
+  + F1_phoenix_boundary in unclipped/ only.
 """
 from __future__ import annotations
 
@@ -21,12 +32,21 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import pandas as pd
+from shapely.geometry import GeometryCollection, MultiPolygon, Polygon
+from shapely.geometry.base import BaseGeometry
+from shapely.validation import make_valid
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "output" / "tracts_risk.geojson"
 PRIORITY_CSV = ROOT / "output" / "priority_intervention_tracts.csv"
-OUT_DIR = ROOT / "output" / "arcgis_pro_layers"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+PLACES = ROOT / "data" / "raw" / "phoenix_boundary" / "tl_2024_04_place.shp"
+
+OUT_ROOT = ROOT / "output" / "arcgis_pro_layers"
+OUT_UNCLIPPED = OUT_ROOT / "unclipped"
+OUT_CLIPPED = OUT_ROOT / "clipped"
+OUT_UNCLIPPED.mkdir(parents=True, exist_ok=True)
+OUT_CLIPPED.mkdir(parents=True, exist_ok=True)
+
 
 KEEP_BASE = ["GEOID", "NAMELSAD", "geometry"]
 
@@ -47,96 +67,152 @@ def quintile_label(s: pd.Series, fmt: str = "{:.2f}", unit: str = "") -> pd.Seri
     return pd.Series(labels, index=s.index)
 
 
-def write_layer(gdf: gpd.GeoDataFrame, columns: list[str], stem: str) -> None:
-    """Write a GeoPackage AND a Shapefile copy. Only `columns` (+ geometry) are kept."""
+def keep_polygonal(geom: BaseGeometry) -> BaseGeometry:
+    """Strip non-polygon parts from a (possibly mixed) intersection result.
+
+    Polygon ∩ Polygon can yield a GeometryCollection containing the polygon
+    plus stray LineStrings / Points where the cut grazes a vertex; Shapefile
+    and GeoPackage cannot store mixed-type collections, so keep only the
+    polygonal pieces.
+    """
+    if geom.is_empty:
+        return geom
+    if isinstance(geom, (Polygon, MultiPolygon)):
+        return geom
+    if isinstance(geom, GeometryCollection):
+        polys = [g for g in geom.geoms if isinstance(g, (Polygon, MultiPolygon))]
+        if not polys:
+            return Polygon()
+        if len(polys) == 1:
+            return polys[0]
+        parts: list[Polygon] = []
+        for p in polys:
+            if isinstance(p, MultiPolygon):
+                parts.extend(p.geoms)
+            else:
+                parts.append(p)
+        return MultiPolygon(parts)
+    return Polygon()
+
+
+def clip_to_phoenix(gdf: gpd.GeoDataFrame, phoenix_geom: BaseGeometry) -> gpd.GeoDataFrame:
+    """Per-tract intersection with the Phoenix polygon, count-preserving.
+
+    Validates each tract geometry, intersects with the Phoenix polygon,
+    cleans up mixed GeometryCollection results, and asserts no rows have
+    been dropped.
+    """
+    out = gdf.copy()
+    out["geometry"] = out.geometry.apply(make_valid)
+    out["geometry"] = out.geometry.intersection(phoenix_geom)
+    out["geometry"] = out.geometry.apply(keep_polygonal)
+    assert len(out) == len(gdf), f"clip dropped rows: {len(gdf)} -> {len(out)}"
+    return out
+
+
+def write_layer(
+    gdf: gpd.GeoDataFrame,
+    columns: list[str],
+    stem: str,
+    out_dir: Path,
+) -> None:
+    """Write a GeoPackage AND a Shapefile copy to out_dir. Only `columns` are kept."""
     cols = [c for c in columns if c in gdf.columns and c != "geometry"]
     sub = gpd.GeoDataFrame(gdf[cols].copy(), geometry=gdf.geometry, crs=gdf.crs)
-    gpkg = OUT_DIR / f"{stem}.gpkg"
-    shp = OUT_DIR / f"{stem}.shp"
+    gpkg = out_dir / f"{stem}.gpkg"
+    shp = out_dir / f"{stem}.shp"
     sub.to_file(gpkg, layer=stem, driver="GPKG")
-    sub.to_file(shp)  # Shapefile too, for users who prefer it
-    print(f"Wrote {gpkg.name} + {shp.name}  ({len(cols)} attribute cols)")
+    sub.to_file(shp)
+    print(f"  Wrote {out_dir.name}/{gpkg.name} + .shp  ({len(cols)} attribute cols)")
+
+
+def write_layer_pair(
+    g_unc: gpd.GeoDataFrame,
+    g_clip: gpd.GeoDataFrame,
+    columns: list[str],
+    stem: str,
+) -> None:
+    """Write both unclipped and clipped versions of the same layer."""
+    print(f"-- {stem} --")
+    write_layer(g_unc, columns, stem, OUT_UNCLIPPED)
+    write_layer(g_clip, columns, stem, OUT_CLIPPED)
 
 
 # ---------- Load source ----------
 g = gpd.read_file(SRC)
 g["GEOID"] = g["GEOID"].astype(str).str.zfill(11)
 print(f"Loaded {len(g)} tracts; CRS: {g.crs}")
-
-# Reproject to UTM 12N (the projection used in matplotlib figures) so ArcGIS Pro
-# imports them with sensible map units (metres) and the scale bar reads in km.
 g = g.to_crs("EPSG:32612")
 
-# Merge priority_reason from the standalone priority CSV (only the 46 priority
-# tracts have this; the rest get NaN, which is fine for symbology -- those tracts
-# get a "no priority" symbol).
+# Merge priority_reason from the standalone CSV (only the priority tracts get a value).
 priority = pd.read_csv(PRIORITY_CSV, dtype={"GEOID": str})
 priority["GEOID"] = priority["GEOID"].str.zfill(11)
 g = g.merge(priority[["GEOID", "priority_reason"]], on="GEOID", how="left")
 print(f"Merged priority_reason; {g['priority_reason'].notna().sum()} priority tracts flagged.")
 
-# Some columns may have been laundered when the shapefile mirror was written;
-# but the GeoJSON source has full names, so we use those.
-
-# ---------- F1: Study area — Phoenix municipal boundary ----------
-# F1 in the matplotlib figure shows the City of Phoenix polygon (heavy
-# black outline) for the locator map. The boundary is sourced from the
-# TIGER/Line 2024 Arizona "places" shapefile, filtered to NAME == "Phoenix".
-PLACES = ROOT / "data" / "raw" / "phoenix_boundary" / "tl_2024_04_place.shp"
+# ---------- Phoenix polygon (for clipping) ----------
 places = gpd.read_file(PLACES)
 phoenix = places[places["NAME"] == "Phoenix"].copy().to_crs("EPSG:32612")
+assert len(phoenix) == 1, f"Expected 1 Phoenix polygon, got {len(phoenix)}"
+phoenix_geom = make_valid(phoenix.geometry.iloc[0])
+
+# ---------- Build the clipped twin once; pre-clip carries every attribute column ----------
+g_clipped = clip_to_phoenix(g, phoenix_geom)
+ct = g_clipped.geometry.geom_type.value_counts().to_dict()
+print(f"Clipped geometry types: {ct}")
+total_clipped_km2 = float(g_clipped.geometry.area.sum() / 1e6)
+phoenix_area_km2 = float(phoenix_geom.area / 1e6)
+print(
+    f"Clipped tract area sum: {total_clipped_km2:.1f} km^2  "
+    f"(Phoenix polygon: {phoenix_area_km2:.1f} km^2  "
+    f"-> coverage {100*total_clipped_km2/phoenix_area_km2:.1f}%)"
+)
+
+# ---------- F1: Phoenix municipal boundary (unclipped only) ----------
+print("-- F1_phoenix_boundary --")
 write_layer(
     phoenix,
     ["NAME", "NAMELSAD", "GEOID", "ALAND", "AWATER"],
     "F1_phoenix_boundary",
+    OUT_UNCLIPPED,
 )
 
 # ---------- F2a: MODIS night LST (H_idx input) ----------
-g2a = g.copy()
-g2a["lst_q"] = quintile_int(g2a["lst_mean"])
-g2a["lst_label"] = quintile_label(g2a["lst_mean"], fmt="{:.2f}", unit=" °C")
-write_layer(
-    g2a,
-    KEEP_BASE + ["lst_mean", "lst_q", "lst_label"],
-    "F2a_lst",
-)
+for frame in (g, g_clipped):
+    frame["lst_q"] = quintile_int(frame["lst_mean"])
+    frame["lst_label"] = quintile_label(frame["lst_mean"], fmt="{:.2f}", unit=" °C")
+write_layer_pair(g, g_clipped, KEEP_BASE + ["lst_mean", "lst_q", "lst_label"], "F2a_lst")
 
 # ---------- F2b: VIIRS DNB context (NOT in H_idx) ----------
-g2b = g.copy()
-g2b["dnb_q"] = quintile_int(g2b["dnb_mean"])
-g2b["dnb_label"] = quintile_label(
-    g2b["dnb_mean"], fmt="{:.1f}", unit=" nW/cm²/sr"
-)
-write_layer(
-    g2b,
-    KEEP_BASE + ["dnb_mean", "dnb_q", "dnb_label"],
-    "F2b_dnb",
-)
+for frame in (g, g_clipped):
+    frame["dnb_q"] = quintile_int(frame["dnb_mean"])
+    frame["dnb_label"] = quintile_label(
+        frame["dnb_mean"], fmt="{:.1f}", unit=" nW/cm²/sr"
+    )
+write_layer_pair(g, g_clipped, KEEP_BASE + ["dnb_mean", "dnb_q", "dnb_label"], "F2b_dnb")
 
-# ---------- F3a: Exposure / population-weighted density ----------
-g3a = g.copy()
-g3a["pwd_q"] = quintile_int(g3a["pwd_residents_per_km2"])
-g3a["pwd_label"] = quintile_label(
-    g3a["pwd_residents_per_km2"], fmt="{:,.0f}", unit=" /km²"
-)
-write_layer(
-    g3a,
-    KEEP_BASE + [
-        "worldpop_total",
-        "pwd_residents_per_km2",
-        "pwd_q",
-        "pwd_label",
-    ],
+# ---------- F3a: Population-weighted density ----------
+for frame in (g, g_clipped):
+    frame["pwd_q"] = quintile_int(frame["pwd_residents_per_km2"])
+    frame["pwd_label"] = quintile_label(
+        frame["pwd_residents_per_km2"], fmt="{:,.0f}", unit=" /km²"
+    )
+write_layer_pair(
+    g,
+    g_clipped,
+    KEEP_BASE + ["worldpop_total", "pwd_residents_per_km2", "pwd_q", "pwd_label"],
     "F3a_pwd",
 )
 
-# ---------- F3b: Vulnerability composite + the 4 inputs ----------
-g3b = g.copy()
-g3b["vidx_q"] = quintile_int(g3b["V_idx"])
-g3b["vidx_label"] = quintile_label(g3b["V_idx"], fmt="{:.2f}", unit="")
-write_layer(
-    g3b,
-    KEEP_BASE + [
+# ---------- F3b: Vulnerability composite + V1..V4 inputs ----------
+for frame in (g, g_clipped):
+    frame["vidx_q"] = quintile_int(frame["V_idx"])
+    frame["vidx_label"] = quintile_label(frame["V_idx"], fmt="{:.2f}", unit="")
+write_layer_pair(
+    g,
+    g_clipped,
+    KEEP_BASE
+    + [
         "v1_pct_65plus",
         "v2_pct_poverty",
         "v3_pct_pre1980",
@@ -149,30 +225,34 @@ write_layer(
 )
 
 # ---------- F4: Composite risk ----------
-g4 = g.copy()
-# risk_quintile is already pre-computed in the source; keep it under the canonical name.
-g4["risk_label"] = quintile_label(g4["Risk"], fmt="{:.2f}", unit="")
-write_layer(
-    g4,
+for frame in (g, g_clipped):
+    frame["risk_label"] = quintile_label(frame["Risk"], fmt="{:.2f}", unit="")
+write_layer_pair(
+    g,
+    g_clipped,
     KEEP_BASE + ["H_idx", "E_idx", "V_idx", "Risk", "risk_quintile", "risk_label"],
     "F4_risk",
 )
 
 # ---------- F5: Dominant-driver categorical ----------
-g5 = g.copy()
-write_layer(
-    g5,
+write_layer_pair(
+    g,
+    g_clipped,
     KEEP_BASE + ["H_idx", "E_idx", "V_idx", "dominant_driver"],
     "F5_dominant_driver",
 )
 
 # ---------- F6a: Cool-roof suitability ----------
-g6a = g.copy()
-g6a["cool_roof_q"] = quintile_int(g6a["cool_roof_score"])
-g6a["cool_roof_label"] = quintile_label(g6a["cool_roof_score"], fmt="{:.2f}", unit="")
-write_layer(
-    g6a,
-    KEEP_BASE + [
+for frame in (g, g_clipped):
+    frame["cool_roof_q"] = quintile_int(frame["cool_roof_score"])
+    frame["cool_roof_label"] = quintile_label(
+        frame["cool_roof_score"], fmt="{:.2f}", unit=""
+    )
+write_layer_pair(
+    g,
+    g_clipped,
+    KEEP_BASE
+    + [
         "lst_mean",
         "imp_pct",
         "Risk",
@@ -185,12 +265,16 @@ write_layer(
 )
 
 # ---------- F6b: Tree-canopy suitability ----------
-g6b = g.copy()
-g6b["canopy_q"] = quintile_int(g6b["tree_canopy_score"])
-g6b["canopy_label"] = quintile_label(g6b["tree_canopy_score"], fmt="{:.2f}", unit="")
-write_layer(
-    g6b,
-    KEEP_BASE + [
+for frame in (g, g_clipped):
+    frame["canopy_q"] = quintile_int(frame["tree_canopy_score"])
+    frame["canopy_label"] = quintile_label(
+        frame["tree_canopy_score"], fmt="{:.2f}", unit=""
+    )
+write_layer_pair(
+    g,
+    g_clipped,
+    KEEP_BASE
+    + [
         "tcc_pct",
         "canopy_deficit",
         "Risk",
@@ -202,5 +286,7 @@ write_layer(
     "F6b_tree_canopy",
 )
 
-print(f"\nAll layers written to {OUT_DIR}")
-print("CRS: EPSG:32612 (UTM zone 12N, metres) -- ArcGIS Pro will pick up correctly.")
+print(
+    f"\nAll layers written to {OUT_UNCLIPPED} and {OUT_CLIPPED}\n"
+    f"CRS: EPSG:32612 (UTM zone 12N, metres) -- ArcGIS Pro will pick up correctly."
+)
