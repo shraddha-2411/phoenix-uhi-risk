@@ -1,4 +1,6 @@
 # Large raw rasters (downloaded; reproducible)
 data/raw/worldpop_usa_2020_constrained.tif
-data/raw/nlcd_tree_canopy_2021.tif
-data/raw/nlcd_impervious_2021.tif
+data/raw/nlcd_tree_canopy_2021_phoenix.tif
+data/raw/nlcd_impervious_2021_phoenix.tif
+*.gpkg-shm
+*.gpkg-wal
