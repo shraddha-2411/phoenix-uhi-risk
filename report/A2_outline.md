@@ -25,7 +25,7 @@
 ### 2.2 Hazard processing for risk integration — new work (~120w)
 
 - Two-component hazard with VIIRS Black Marble VNP46A2 night-light radiance as anthropogenic-heat proxy (Stathopoulou & Cartalis 2007; Levin et al. 2020).
-- `H_storage` = MODIS LST_norm; `H_anthro` = DNB_norm; `H_idx = max(H_storage, H_anthro)`.
+- `H_idx = minmax(LST)` (LST-only). DNB acquired but excluded from H_idx on principled grounds (receptor mismatch + commensurability; Sailor 2011) — kept as Figure 2b context only.
 - Per-tract `lst_coverage_fraction` retained as confidence layer (<30 % flagged low-confidence).
 - F2 distinct from A1: tract-aggregated 3-panel quintile choropleth, not a continuous swipe.
 
@@ -59,7 +59,7 @@
 
 ## 3. Results (~380 words)
 
-- F2 walkthrough: H_storage vs. H_anthro spatial pattern; **storage-led = 378 tracts; anthropogenic-led = 9 tracts** (the 9 are downtown/airport-adjacent corridors where DNB peaks above LST). VIIRS DNB range across tracts: 1.9–192 nW/cm²/sr (median 43).
+- F2 walkthrough: panel (a) MODIS LST = H_idx input; panel (b) VIIRS DNB context (excluded from H_idx). DNB peaks over Sky Harbor / downtown / freeway interchanges — non-residential signature that motivated the exclusion. Tract-mean DNB range: 1.9–192 nW/cm²/sr (median 43).
 - F3 walkthrough: PWD pattern (central core vs. fringe); V composite distribution. PWD median 4,713 residents/km², Q3 6,294, max 206 k (one tract concentrated in a single high-density pixel; flagged as a known limitation).
 - F4: composite risk quintile distribution; named top-decile tracts.
 - F5: dominant-driver mix — **mixed = 159 tracts, V = 103, H = 69, E = 56**; in the top risk quintile (n = 78) the split inverts to **V = 47, H = 20, E = 11**, indicating that vulnerability is the dominant driver in the highest-risk Phoenix tracts.

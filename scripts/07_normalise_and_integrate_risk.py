@@ -27,14 +27,25 @@ df = pd.read_csv(INPUTS, dtype={"GEOID": str})
 tracts = gpd.read_file(TRACTS_PATH)[["GEOID", "geometry"]]
 tracts["GEOID"] = tracts["GEOID"].astype(str).str.zfill(11)
 
-# --- Hazard: two-component, max-aggregated ---
+# --- Hazard: thermal-storage component only ---
+# DNB (anthropogenic-heat proxy) was acquired and processed but is NOT included
+# in H_idx. Two principled reasons documented in the methodology section:
+#   1. Receptor mismatch: DNB peaks over Sky Harbor airport, downtown commercial
+#      corridors and freeway interchanges -- non-residential tracts where the
+#      heat-vulnerable residential receptor is not present. Treating those
+#      tracts as high-hazard for residential heat risk would be inconsistent
+#      with the rest of the analysis.
+#   2. Commensurability: LST (deg C) and DNB radiance (nW/cm^2/sr) are physically
+#      incommensurable. Min-max normalising both to [0, 1] turns them into city-
+#      relative ranks, but max() across normalised ranks asserts that "top 30%
+#      DNB" is heat-equivalent to "top 30% LST" with no physical basis.
+# DNB is retained in the output for the F2 contextual panel and as a discussion-
+# section overlay (waste-heat spillover into adjacent residential tracts is an
+# unmodelled limitation; cite Sailor 2011).
 df["h_storage_norm"] = minmax(df["lst_mean"])
-df["h_anthro_norm"] = minmax(df["dnb_mean"])
-df["H_idx"] = df[["h_storage_norm", "h_anthro_norm"]].max(axis=1)
-df["h_dominant_component"] = np.where(
-    df["h_storage_norm"] >= df["h_anthro_norm"], "storage", "anthro"
-)
-print(f"Hazard dominant component: storage={int((df['h_dominant_component']=='storage').sum())}, anthro={int((df['h_dominant_component']=='anthro').sum())}")
+df["h_anthro_norm"] = minmax(df["dnb_mean"])  # retained for context only
+df["H_idx"] = df["h_storage_norm"]
+print(f"H_idx = LST_norm only (DNB excluded as non-residential anthropogenic proxy)")
 
 # --- Exposure: single PWD indicator ---
 # Urban population density is approximately log-normal (Clark 1951;

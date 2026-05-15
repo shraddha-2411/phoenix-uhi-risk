@@ -493,7 +493,7 @@
   <dl class="meta-grid">
     <div><dt>Course code</dt><dd>GEOG70812</dd></div>
     <div><dt>Student ID</dt><dd>14339293</dd></div>
-    <div><dt>Word count</dt><dd>1,965 / 2,000</dd></div>
+    <div><dt>Word count</dt><dd>1,999 / 2,000</dd></div>
     <div><dt>Date</dt><dd>May&nbsp;2026</dd></div>
   </dl>
 
@@ -575,31 +575,34 @@
   <h3><span class="num">2.2</span> Hazard processing for risk integration — new work</h3>
 
   <p>
-    A second hazard component was added to operationalise anthropogenic heat:
-    <abbr>viirs</abbr> Black Marble VNP46A2 daily night-light radiance averaged over the
-    same window, gap-filled, BRDF- and atmospherically corrected
-    (Stathopoulou and Cartalis, 2007; Levin et&nbsp;al., 2020). Both components were
-    zonal-aggregated to tract level (<code>all_touched=True</code>), independently min-max
-    normalised, and combined as <span class="var">H_idx = max(H_storage, H_anthro)</span>.
-    Maximum aggregation preserves mechanistic attribution without conflating storage- and
-    waste-heat signatures. Mean nocturnal <abbr>lst</abbr> across tracts spans
-    20.9–26.3 °C; <abbr>dnb</abbr> 1.9–192 nW cm⁻² sr⁻¹. Thermal storage dominates in 378 of
-    387 tracts; the 9 anthropogenically dominated tracts cluster near Sky Harbor airport,
-    downtown corridors, and freeway interchanges. A per-tract <abbr>lst</abbr> coverage
-    fraction is retained as a confidence layer.
+    <abbr>viirs</abbr> Black Marble VNP46A2 night-light radiance was acquired to
+    operationalise anthropogenic heat
+    (Stathopoulou and Cartalis, 2007; Levin et&nbsp;al., 2020). Two findings led to its
+    <strong>principled exclusion</strong> from H<sub>idx</sub>. First,
+    <abbr>dnb</abbr> peaks over Sky Harbor airport, downtown commercial corridors and
+    freeway interchanges — non-residential locations where the residential receptor is
+    absent (Sailor, 2011) — making high-<abbr>dnb</abbr> tracts inconsistent with
+    residential heat risk. Second, °C and nW cm⁻² sr⁻¹ are incommensurable; combining them
+    via <code>max()</code> of normalised ranks would assert a top-30 % <abbr>dnb</abbr>
+    equivalence to top-30 % <abbr>lst</abbr> without physical basis.
+    <span class="var">H_idx</span> is therefore the min-max-normalised MODIS night
+    <abbr>lst</abbr> mean only; <abbr>dnb</abbr> is retained as a contextual panel
+    (Figure&nbsp;2b) and a §&nbsp;4 caveat. Tract-mean <abbr>lst</abbr> spans 20.9–26.3 °C;
+    <abbr>dnb</abbr> 1.9–192 nW cm⁻² sr⁻¹. A per-tract <abbr>lst</abbr> coverage fraction
+    is kept as a confidence layer.
   </p>
 
   <figure id="f2" class="full">
-    <img src="../output/figures/F2_hazard_3panel.png"
-         alt="Three-panel hazard map showing MODIS LST, VIIRS DNB, and the composite max with attribution overlay.">
+    <img src="../output/figures/F2_hazard_2panel.png"
+         alt="Two-panel hazard layer: MODIS night LST as the H_idx input on the left, VIIRS DNB radiance as anthropogenic-heat context on the right.">
     <figcaption>
       <span class="figlabel">Figure 2</span>
-      Two-component hazard layer. <em>(a)</em> H<sub>storage</sub>: MODIS night
-      <abbr>lst</abbr> mean for 1 May – 30 Sep&nbsp;2023, quantile-classified.
-      <em>(b)</em> H<sub>anthro</sub>: <abbr>viirs</abbr> Black Marble <abbr>dnb</abbr>
-      radiance over the same window. <em>(c)</em> Composite
-      H<sub>idx</sub>&nbsp;=&nbsp;max(H<sub>storage</sub>, H<sub>anthro</sub>) with diagonal
-      hatching marking the nine anthropogenic-dominated tracts. <abbr>utm</abbr>&nbsp;12N.
+      Hazard layer and anthropogenic-heat context. <em>(a)</em> H<sub>idx</sub> input:
+      MODIS night <abbr>lst</abbr> mean for 1 May – 30 Sep&nbsp;2023, quantile-classified.
+      <em>(b)</em> Anthropogenic-heat context: <abbr>viirs</abbr> Black Marble
+      <abbr>dnb</abbr> radiance over the same window — shown for context but
+      <strong>excluded from H<sub>idx</sub></strong> on the principled grounds discussed
+      in §&nbsp;2.2. <abbr>utm</abbr>&nbsp;12N.
     </figcaption>
   </figure>
 
@@ -722,14 +725,14 @@
     The composite risk index ranges from 0 to 1 across the 387 Phoenix tracts (Figure&nbsp;4),
     with a strong concentration of high-risk tracts in central and south Phoenix and lower
     values along the affluent northern and eastern fringes. The dominant-driver classification
-    (Figure&nbsp;5) decomposes the city into 159 <em>mixed</em>-led tracts, 103 <em>V-led</em>,
-    69 <em>H-led</em>, and 56 <em>E-led</em>. Within the highest-risk quintile (78 tracts),
-    the composition shifts substantially: V-led tracts dominate (n&nbsp;=&nbsp;47), followed
-    by H-led (n&nbsp;=&nbsp;20) and E-led (n&nbsp;=&nbsp;11), revealing that
+    (Figure&nbsp;5) decomposes the city into 158 <em>mixed</em>-led tracts, 103 <em>V-led</em>,
+    70 <em>H-led</em>, and 56 <em>E-led</em>. Within the highest-risk quintile (78 tracts),
+    the composition shifts substantially: V-led tracts dominate (n&nbsp;=&nbsp;48), followed
+    by H-led (n&nbsp;=&nbsp;20) and E-led (n&nbsp;=&nbsp;10), revealing that
     <strong>vulnerability is the discriminating factor among Phoenix's most-at-risk
     neighbourhoods rather than hazard intensity per se</strong>. The mean component values
-    for the top-quintile tracts are H<sub>idx</sub>&nbsp;0.69, E<sub>idx</sub>&nbsp;0.67 and
-    V<sub>idx</sub>&nbsp;0.45 — approximately twice the V<sub>idx</sub> of the bottom risk
+    for the top-quintile tracts are H<sub>idx</sub>&nbsp;0.68, E<sub>idx</sub>&nbsp;0.67 and
+    V<sub>idx</sub>&nbsp;0.45 — approximately three times the V<sub>idx</sub> of the bottom risk
     quintile (V<sub>idx</sub>&nbsp;0.16), confirming that the risk gradient across Phoenix
     tracts is driven principally by the vulnerability composite once hazard and exposure
     exceed minimum thresholds.
@@ -738,9 +741,9 @@
   <aside class="numbers">
     <strong>Top-quintile composition</strong> — in the 78 highest-risk tracts:
     <div class="stats">
-      <div class="stat"><div class="stat-num">47</div><div class="stat-lab">V-led tracts</div></div>
+      <div class="stat"><div class="stat-num">48</div><div class="stat-lab">V-led tracts</div></div>
       <div class="stat"><div class="stat-num">20</div><div class="stat-lab">H-led tracts</div></div>
-      <div class="stat"><div class="stat-num">11</div><div class="stat-lab">E-led tracts</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-lab">E-led tracts</div></div>
     </div>
   </aside>
 
@@ -756,14 +759,15 @@
   </figure>
 
   <p>
-    The two-component hazard reveals a meaningful spatial pattern (Figure&nbsp;2): mean
-    <abbr>lst</abbr> peaks in the contiguous urbanised core, while <abbr>dnb</abbr> peaks
-    more sharply over commercial corridors, freeway interchanges, and the airport.
-    Anthropogenic dominance occurs in only 9 of 387 tracts (Figure&nbsp;2c, hatched) but is
-    concentrated in non-residential land uses where waste-heat releases exceed surface-storage
-    signatures. For 378 tracts, surface-storage thermal retention remains the dominant hazard
-    mechanism — consistent with the thermal-battery interpretation advanced in Assignment&nbsp;1
-    but now spatially explicit at tract resolution.
+    Figure&nbsp;2 shows the hazard input (panel <em>a</em> — MODIS night
+    <abbr>lst</abbr>) alongside the contextual <abbr>dnb</abbr> layer (panel <em>b</em>).
+    Mean <abbr>lst</abbr> peaks in the contiguous urbanised core, consistent with the
+    thermal-battery interpretation advanced in Assignment&nbsp;1 but now spatially explicit
+    at tract resolution. <abbr>dnb</abbr> peaks more sharply over commercial corridors,
+    freeway interchanges and the airport — a non-residential spatial signature that
+    motivated its exclusion from H<sub>idx</sub> (§&nbsp;2.2). Where <abbr>dnb</abbr>-bright
+    cells abut residential tracts, waste-heat spillover into the residential receptor is
+    plausible but not modelled here; this is acknowledged as a limitation in §&nbsp;4.
   </p>
 
   <figure id="f4">
@@ -801,8 +805,8 @@
 
   <p>
     The single highest-risk tract is <span class="var">GEOID&nbsp;04013114900</span> (V-led;
-    <abbr>lst</abbr>&nbsp;25.0&nbsp;°C, <abbr>dnb</abbr>&nbsp;63&nbsp;nW&nbsp;cm⁻²&nbsp;sr⁻¹,
-    Risk&nbsp;=&nbsp;1.00 after rescaling), located in central-south Phoenix. The next four
+    <abbr>lst</abbr>&nbsp;25.0&nbsp;°C, Risk&nbsp;=&nbsp;1.00 after rescaling), located in
+    central-south Phoenix. The next four
     ranked tracts (<span class="var">04013113301</span>, <span class="var">04013113900</span>,
     <span class="var">04013113502</span>, <span class="var">04013113202</span>) are all H-led
     tracts in the central-east heat corridor with mean nocturnal <abbr>lst</abbr>
@@ -840,21 +844,23 @@
     Jaccard of <strong>0.84</strong> and Spearman&nbsp;ρ of <strong>0.97</strong> —
     confirming that the <abbr>pwd</abbr> refinement adds intra-tract resolution without
     artefactually shifting the ranking. PCA-derived V weights (PC1 explaining 60.4 % of
-    variance) agree with the equal-weight composite at Jaccard <strong>0.77</strong>,
+    variance) agree with the equal-weight composite at Jaccard <strong>0.79</strong>,
     supporting equal weighting as a defensible default. Multiplicative versus additive
     aggregation produces Spearman&nbsp;ρ&nbsp;=&nbsp;<strong>0.96</strong>, and substituting
-    the gap-filled <abbr>modis</abbr> hazard for the with-holes raster moves only 26 of 387
-    tracts (6.7 %) across quintile boundaries.
+    the gap-filled <abbr>modis</abbr> hazard for the with-holes raster moves only 22 of 387
+    tracts (5.7 %) across quintile boundaries.
   </p>
 
   <p>
-    Two limitations require acknowledgement. The hazard layer measures land-surface
+    Three limitations require acknowledgement. The hazard layer measures land-surface
     temperature, not air temperature; <abbr>lst</abbr> diverges from canopy-level
     T<sub>air</sub> over heterogeneous urban surfaces (Venter et&nbsp;al., 2021) — a
     limitation carried forward from Assignment&nbsp;1. <abbr>acs</abbr> 5-year tract estimates
     have non-trivial sampling margins of error that propagate into V (Spielman and
-    Singleton, 2015); a Monte-Carlo perturbation of V indicators using published margins
-    would tighten uncertainty quantification.
+    Singleton, 2015). Anthropogenic waste-heat flux (Sailor, 2011) was excluded from
+    H<sub>idx</sub> on principled grounds (§&nbsp;2.2); advective spillover from
+    non-residential <abbr>dnb</abbr>-bright cells into adjacent residential tracts remains
+    unmodelled and would require a dispersion kernel to quantify.
   </p>
 
   <p>
@@ -889,14 +895,9 @@
     </thead>
     <tbody>
       <tr>
-        <td>H-led, storage-dominated</td>
+        <td>H-led</td>
         <td>Cool-roof retrofit; high-albedo paving</td>
         <td>Phoenix Office of Heat Response &amp; Mitigation</td>
-      </tr>
-      <tr>
-        <td>H-led, anthropogenic-dominated</td>
-        <td>Targeted urban-form interventions; HVAC efficiency programmes</td>
-        <td>City &amp; local utilities (Salt River Project; APS)</td>
       </tr>
       <tr>
         <td>E-led</td>
@@ -923,15 +924,15 @@
   </p>
 
   <p>
-    Within the top risk quintile, V-led tracts (n&nbsp;=&nbsp;47) constitute the largest
+    Within the top risk quintile, V-led tracts (n&nbsp;=&nbsp;48) constitute the largest
     priority class, supporting weatherisation and AC-installation programmes targeted at
     older housing stock as the highest-leverage spatial intervention. Cool-roof retrofitting
     (Akbari et&nbsp;al., 2009; Middel et&nbsp;al., 2015) directly extends Assignment&nbsp;1's
     thermal-battery argument: reducing daytime surface-storage capacity proportionally cuts
-    the magnitude of nocturnal discharge driving the H<sub>storage</sub> component.
+    the magnitude of nocturnal discharge driving the H<sub>idx</sub> component.
     Tree-canopy expansion (Lai et&nbsp;al., 2019; Konarska et&nbsp;al., 2016) addresses the
     same mechanism through enhanced sky-view-factor cooling and longwave-trapping mitigation.
-    The two intervention surfaces (Figure&nbsp;6) identify 47 priority tracts (top-quintile
+    The two intervention surfaces (Figure&nbsp;6) identify 46 priority tracts (top-quintile
     Risk × top-decile of either suitability surface), of which <strong>28 fall in both top
     deciles</strong> — high-leverage targets warranting combined cool-roof and tree-canopy
     investment. The highest-priority tract (<span class="var">GEOID&nbsp;04013114900</span>)
@@ -975,15 +976,16 @@
     This assessment demonstrates that nocturnal heat risk in Phoenix concentrates where
     social vulnerability — older housing stock, poverty, outdoor-worker occupation, and
     elderly population — intersects with established thermal-storage hotspots, rather than
-    where any single component peaks alone. The methodological contribution is the
-    combination of population-weighted density exposure, two-component hazard preserving
-    anthropogenic-versus-storage attribution, and z-score-based dominant-driver classification
-    within an <abbr>ipcc&nbsp;ar6</abbr> multiplicative risk framework. Limitations of
-    <abbr>lst</abbr>-versus-T<sub>air</sub> divergence and <abbr>acs</abbr> sampling margins
-    constrain the absolute risk magnitudes but do not alter the relative tract ordering. The
-    driver-prescriptive intervention logic supports the Phoenix Office of Heat Response
-    &amp; Mitigation in spatially targeting weatherisation, AC-installation and tree-canopy
-    investment to the highest-risk tracts where vulnerability is the dominant driver.
+    where any single component peaks alone. The methodological contributions are
+    <abbr>pwd</abbr>-based exposure, the principled exclusion of the incommensurable
+    <abbr>dnb</abbr> proxy from H<sub>idx</sub> (kept instead as a contextual layer), and
+    z-score dominant-driver classification within an <abbr>ipcc&nbsp;ar6</abbr> framework.
+    <abbr>lst</abbr>↔T<sub>air</sub> divergence, <abbr>acs</abbr> sampling margins and
+    unmodelled waste-heat spillover constrain absolute magnitudes but not the relative
+    tract ordering. The driver-prescriptive intervention logic supports the Phoenix Office
+    of Heat Response &amp; Mitigation in targeting weatherisation, AC-installation and
+    tree-canopy investment to the highest-risk tracts where vulnerability is the dominant
+    driver.
   </p>
 
 </section>
@@ -1033,6 +1035,7 @@
     <li>Reid, C.&nbsp;E. <em>et&nbsp;al.</em> (2009) Mapping community determinants of heat vulnerability. <cite>Environmental Health Perspectives</cite>, 117(11), 1730–1736.</li>
     <li>Reisinger, A. <em>et&nbsp;al.</em> (2020) <cite>The Concept of Risk in the IPCC Sixth Assessment Report.</cite> Cross-Working Group Discussion Paper, IPCC.</li>
     <li>Roelofs, C. and Wegman, D. (2014) Workers: the climate canaries. <cite>American Journal of Public Health</cite>, 104(10), 1799–1801.</li>
+    <li>Sailor, D.&nbsp;J. (2011) A review of methods for estimating anthropogenic heat and moisture emissions in the urban environment. <cite>International Journal of Climatology</cite>, 31(2), 189–199.</li>
     <li>Spielman, S.&nbsp;E. and Singleton, A. (2015) Studying neighborhoods using uncertain data from the American Community Survey. <cite>Annals of the AAG</cite>, 105(5), 1003–1025.</li>
     <li>Stathopoulou, M. and Cartalis, C. (2007) Daytime urban heat islands from Landsat ETM+ and CORINE land cover data. <cite>Solar Energy</cite>, 81(3), 358–368.</li>
     <li>Stevens, F.&nbsp;R., Gaughan, A.&nbsp;E., Linard, C. and Tatem, A.&nbsp;J. (2015) Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. <cite>PLOS ONE</cite>, 10(2), e0107042.</li>

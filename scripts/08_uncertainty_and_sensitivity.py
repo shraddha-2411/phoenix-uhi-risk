@@ -71,9 +71,10 @@ lst_filled = pd.read_csv(LST_FILLED, dtype={"GEOID": str})[["GEOID", "lst_mean"]
 lst_filled["GEOID"] = normalise_geoid(lst_filled["GEOID"])
 df = df.merge(lst_filled, on="GEOID", how="left")
 
-dnb_norm = minmax(inputs["dnb_mean"])
-df["h_storage_filled_norm"] = minmax(df["lst_mean_filled"])
-df["H_idx_filled"] = np.maximum(df["h_storage_filled_norm"], dnb_norm.values)
+# H_idx is LST-only (DNB excluded as a non-residential anthropogenic proxy --
+# see script 07 for the principled-exclusion rationale). The U3 sensitivity
+# therefore compares the LST-only H_idx against an LST-only H_idx_filled.
+df["H_idx_filled"] = minmax(df["lst_mean_filled"])
 df["risk_filled"] = minmax(df["H_idx_filled"] * df["E_idx"] * df["V_idx"])
 df["risk_quintile_filled"] = pd.qcut(df["risk_filled"], 5, labels=[1, 2, 3, 4, 5]).astype(int)
 df["quintile_changed_filled"] = df["risk_quintile"] != df["risk_quintile_filled"]
