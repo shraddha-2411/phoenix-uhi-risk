@@ -33,8 +33,9 @@
 
 - Population-weighted density (PWD) computed from WorldPop USA 2020 100 m constrained.
 - `PWD_t = Σ(pop_p × density_p) / Σ pop_p` over 100 m sub-tract pixels with centroid in tract `t`.
-- Cite Stevens et al. 2015; Tatem 2017; Tuholske et al. 2021; Ottensmann 2018; Boterman 2021; Craig 1980.
-- ACS B01003 cross-validation for tract totals (target ±5 %).
+- **Log-transform applied to PWD before normalisation** (urban density is approximately log-normal — Clark 1951; Ottensmann 2018). Without it, a single very-dense Phoenix tract (~206 k residents/km²) compresses every other tract's E_idx into [0, 0.05] and makes the multiplicative product H × E × V dominated by H purely as a normalisation artefact. With the log, median E_idx ≈ 0.64 and the long upper tail is reined in.
+- Cite Stevens et al. 2015; Tatem 2017; Tuholske et al. 2021; Ottensmann 2018; Boterman 2021; Craig 1980; Clark 1951.
+- ACS B01003 cross-validation: median ratio 1.14 (WorldPop ~14 % higher than ACS, IQR 1.02–1.26, 385/387 tracts with non-zero ACS).
 
 ### 2.4 Vulnerability (~160w)
 
@@ -50,16 +51,18 @@
 ### 2.5 Integration, classification, uncertainty, sensitivity (~140w)
 
 - `Risk_t = H_idx × E_idx × V_idx`, rescaled to [0, 1].
-- Quintile classification + dominant-driver categorical map (argmax of normalised components, "mixed" if no driver ≥ 0.4 of summed score).
+- Quintile classification.
+- **Dominant-driver categorical map** uses **per-component z-scores** across the 387 tracts (driver = component with largest positive z; "mixed" if no component ≥ 0.5σ above the city mean). Z-scoring answers *which dimension makes this tract stand out relative to its peers?*, which is the meaningful question after PWD log-transform makes E_idx universally high in absolute terms. Cite Anselin 1995 for the 0.5σ "notably above average" convention.
+- Resulting category counts: V = 103, H = 69, E = 56, mixed = 159. **Top-quintile risk subset (n = 78) is V-led for 47 tracts, H-led for 20, E-led for 11** — vulnerability is the dominant driver in the highest-risk Phoenix tracts.
 - Uncertainty: LST coverage fraction, ACS MOE flags.
 - Sensitivity tests (results in § 4): PCA-vs-equal weights for V; multiplicative-vs-additive aggregation; *(optional, word-count permitting)* gap-filled vs. with-holes hazard; PWD vs. plain ACS÷ALAND.
 
 ## 3. Results (~380 words)
 
-- F2 walkthrough: H_storage vs. H_anthro spatial pattern; storage-led vs. anthropogenic-led tract counts.
-- F3 walkthrough: PWD pattern (central core vs. fringe); V composite distribution.
-- F4: composite risk quintile distribution; named top-decile tracts (from `output/priority_intervention_tracts.csv`).
-- F5: dominant-driver mix as % of tracts (H/E/V/mixed).
+- F2 walkthrough: H_storage vs. H_anthro spatial pattern; **storage-led = 378 tracts; anthropogenic-led = 9 tracts** (the 9 are downtown/airport-adjacent corridors where DNB peaks above LST). VIIRS DNB range across tracts: 1.9–192 nW/cm²/sr (median 43).
+- F3 walkthrough: PWD pattern (central core vs. fringe); V composite distribution. PWD median 4,713 residents/km², Q3 6,294, max 206 k (one tract concentrated in a single high-density pixel; flagged as a known limitation).
+- F4: composite risk quintile distribution; named top-decile tracts.
+- F5: dominant-driver mix — **mixed = 159 tracts, V = 103, H = 69, E = 56**; in the top risk quintile (n = 78) the split inverts to **V = 47, H = 20, E = 11**, indicating that vulnerability is the dominant driver in the highest-risk Phoenix tracts.
 - Coverage-fraction caveats inline (e.g., "(n = 78 tracts in top quintile, mean LST coverage = 0.84)").
 
 ## 4. Discussion (~360 words)
