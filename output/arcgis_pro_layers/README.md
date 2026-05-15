@@ -65,14 +65,16 @@ just the field name and the colour ramp.
 - Useful supporting columns: `H_idx`, `E_idx`, `V_idx`, `Risk`.
 
 ### F5 — Dominant driver (categorical, NOT quintiles)
-- Symbology → **Unique Values**, field = `dominant_driver`.
-- Suggested colourblind-safe palette (ColorBrewer Set2):
-    | Value     | Hex      | Label in legend                    |
-    |-----------|----------|-------------------------------------|
-    | `H`       | `#fc8d62`| H-led — hazard (70 tracts)          |
-    | `E`       | `#66c2a5`| E-led — exposure (56 tracts)        |
-    | `V`       | `#8da0cb`| V-led — vulnerability (103 tracts)  |
-    | `mixed`   | `#cccccc`| Mixed (158 tracts)                  |
+
+Symbology → **Unique Values**, field = `dominant_driver`.
+Suggested colourblind-safe palette (ColorBrewer Set2):
+
+| Value     | Hex        | Label in legend                     |
+|-----------|------------|-------------------------------------|
+| `H`       | `#fc8d62`  | H-led — hazard (70 tracts)          |
+| `E`       | `#66c2a5`  | E-led — exposure (56 tracts)        |
+| `V`       | `#8da0cb`  | V-led — vulnerability (103 tracts)  |
+| `mixed`   | `#cccccc`  | Mixed (158 tracts)                  |
 
 ### F6a — Cool-roof suitability
 - Field = `cool_roof_q`. Ramp = `Reds`. Legend labels from
