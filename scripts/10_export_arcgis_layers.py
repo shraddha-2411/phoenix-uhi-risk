@@ -78,6 +78,16 @@ print(f"Merged priority_reason; {g['priority_reason'].notna().sum()} priority tr
 # Some columns may have been laundered when the shapefile mirror was written;
 # but the GeoJSON source has full names, so we use those.
 
+# ---------- F1: Study area — tract polygons only (no thematic attributes) ----------
+# Locator/structural map. Only GEOID + NAMELSAD; intentionally no thematic data
+# so the user does not accidentally symbolise on a stale field.
+g1 = g.copy()
+write_layer(
+    g1,
+    KEEP_BASE,  # GEOID + NAMELSAD + geometry only
+    "F1_study_area_tracts",
+)
+
 # ---------- F2a: MODIS night LST (H_idx input) ----------
 g2a = g.copy()
 g2a["lst_q"] = quintile_int(g2a["lst_mean"])
