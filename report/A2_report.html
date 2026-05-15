@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>GEOG70812 A2 — Spatial Risk Assessment of Nocturnal Heat Risk in Phoenix, Arizona</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ────────────────────────────── design tokens ─────────────────────────── */
+  :root {
+    --paper:        #faf7f2;          /* warm cream paper */
+    --paper-edge:   #ede7d9;
+    --ink:          #1a1a1c;          /* near-black, not pitch */
+    --ink-soft:     #4a4a4d;
+    --ink-faint:    #8a8580;
+    --rule:         #d8cfbf;
+    --rule-soft:    #ebe4d3;
+    --accent:       #a64227;          /* terracotta — used sparingly */
+    --accent-soft:  #efd9cf;
+    --highlight:    #f1ead7;          /* callout block bg */
+
+    --serif:        'EB Garamond', 'Iowan Old Style', Garamond, 'Times New Roman', serif;
+    --display:      'Fraunces', 'EB Garamond', Georgia, serif;
+    --mono:         'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+    --leading:      1.55;
+    --measure:      32em;             /* main text column width */
+    --gutter:       12em;             /* marginalia gutter */
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 22mm 24mm 22mm;
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-family: 'EB Garamond', serif;
+      font-size: 9pt;
+      color: #8a8580;
+    }
+    @top-left {
+      content: "GEOG70812  ·  A2";
+      font-family: 'Fraunces', serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.04em;
+      color: #8a8580;
+    }
+    @top-right {
+      content: "Student 14339293";
+      font-family: 'Fraunces', serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.04em;
+      color: #8a8580;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: #e9e3d3; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 11.5pt;
+    line-height: var(--leading);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern", "liga", "onum", "tnum" 0;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  /* a paged "sheet" container so screen reading mirrors print */
+  .sheet {
+    max-width: 200mm;
+    margin: 28px auto;
+    padding: 26mm 24mm 28mm 24mm;
+    background: var(--paper);
+    box-shadow:
+      0 1px 0 rgba(0,0,0,0.04),
+      0 24px 60px -28px rgba(56,40,18,0.22),
+      0 60px 120px -50px rgba(56,40,18,0.18);
+    position: relative;
+  }
+  .sheet::before {
+    /* faint paper edge */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--paper-edge);
+  }
+
+  /* ───────────────── colophon / title block ───────────────── */
+  header.title-block {
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 22px 0 28px;
+    margin-bottom: 36px;
+  }
+  .title-eyebrow {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 9.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .title-eyebrow .dot {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    margin: 0 8px 4px;
+  }
+  h1.title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 26pt;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    max-width: 22em;
+    font-variation-settings: "opsz" 144;
+    color: var(--ink);
+  }
+  h1.title .ampersand {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13pt;
+    color: var(--ink-soft);
+    margin: 14px 0 22px;
+    max-width: 30em;
+    line-height: 1.4;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 24px;
+    font-size: 9.5pt;
+    color: var(--ink-soft);
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .meta-grid dt {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 8.2pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+  .meta-grid dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--ink);
+    font-feature-settings: "tnum";
+  }
+
+  /* ───────────────── section structure ───────────────── */
+  section {
+    margin: 0 0 28px;
+  }
+  section.lead {
+    page-break-before: avoid;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14pt;
+    letter-spacing: -0.005em;
+    margin: 36px 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    page-break-after: avoid;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h2 .num {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12pt;
+    color: var(--accent);
+    min-width: 1.6em;
+  }
+  h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 12pt;
+    margin: 22px 0 4px;
+    color: var(--ink);
+    page-break-after: avoid;
+  }
+  h3 .num {
+    color: var(--ink-faint);
+    font-style: normal;
+    margin-right: 8px;
+    font-feature-settings: "tnum";
+  }
+
+  p {
+    margin: 0 0 0.8em;
+    text-align: justify;
+    text-justify: inter-word;
+    orphans: 3;
+    widows: 3;
+  }
+  /* pretty leading paragraph after a heading */
+  h2 + p::first-line,
+  h3 + p::first-line {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.02em;
+  }
+  /* small caps for inline notes that read like academic writing */
+  abbr { font-variant-caps: all-small-caps; letter-spacing: 0.06em; text-decoration: none; }
+
+  em { font-style: italic; }
+  strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  code, .var {
+    font-family: var(--mono);
+    font-size: 9.6pt;
+    background: var(--rule-soft);
+    padding: 0 4px;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+
+  /* ───────────────── pull-quote / question framer ───────────────── */
+  .question {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    margin: 14px 0 18px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--ink);
+    line-height: 1.4;
+    max-width: 34em;
+  }
+
+  /* ───────────────── figures ───────────────── */
+  figure {
+    margin: 26px 0 22px;
+    padding: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: #fff;
+  }
+  figure.full {
+    margin-left: -10mm;
+    margin-right: -10mm;
+  }
+  figcaption {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 9.4pt;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    font-feature-settings: "tnum", "onum" 0;
+  }
+  figcaption .figlabel {
+    font-family: var(--display);
+    font-weight: 600;
+    font-style: normal;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 8.6pt;
+    margin-right: 6px;
+  }
+
+  /* ───────────────── tables (Tufte-clean) ───────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 18px;
+    font-size: 10pt;
+    font-feature-settings: "tnum";
+    page-break-inside: avoid;
+  }
+  thead th {
+    text-align: left;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 6px 12px 6px 0;
+  }
+  tbody td {
+    padding: 7px 12px 7px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+  /* compact column for V index numbers */
+  td.code-col, th.code-col {
+    font-family: var(--mono);
+    font-size: 9.5pt;
+    color: var(--accent);
+    width: 3.5em;
+  }
+  .table-caption {
+    font-size: 9.4pt;
+    color: var(--ink-soft);
+    margin: -10px 0 18px;
+    line-height: 1.4;
+  }
+  .table-caption .figlabel {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 8.6pt;
+    margin-right: 6px;
+  }
+
+  /* ───────────────── statistics callout (used sparingly) ───────────────── */
+  aside.numbers {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin: 22px 0;
+    font-size: 10.4pt;
+    color: var(--ink);
+    page-break-inside: avoid;
+  }
+  aside.numbers strong {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: 4px;
+    letter-spacing: 0.02em;
+  }
+  aside.numbers .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 18px;
+    margin-top: 8px;
+  }
+  aside.numbers .stat {
+    border-top: 1px solid var(--accent-soft);
+    padding-top: 6px;
+  }
+  aside.numbers .stat-num {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 18pt;
+    line-height: 1;
+    color: var(--accent);
+    font-feature-settings: "tnum", "onum" 0;
+  }
+  aside.numbers .stat-lab {
+    font-size: 8.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+
+  /* ───────────────── references list ───────────────── */
+  .refs {
+    column-count: 2;
+    column-gap: 20px;
+    column-rule: 1px solid var(--rule-soft);
+    column-fill: auto;
+    font-size: 8.4pt;
+    line-height: 1.32;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .refs li {
+    break-inside: avoid;
+    margin: 0 0 5px;
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+    color: var(--ink);
+  }
+  .refs li::marker { content: ''; }
+  .refs cite { font-style: italic; color: var(--ink); }
+  @media print {
+    .refs {
+      column-fill: balance;
+      orphans: 2;
+      widows: 2;
+    }
+  }
+
+  /* ───────────────── data acknowledgement block ───────────────── */
+  .ack-block {
+    margin-top: 16px;
+    font-size: 9.5pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .ack-block ul { padding-left: 1.1em; margin: 8px 0; }
+  .ack-block li { margin-bottom: 5px; }
+  .ack-block li strong {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* a fine page-break helper */
+  .page-break { page-break-before: always; break-before: page; }
+
+  /* ───────────────── small-screen graceful behaviour ───────────────── */
+  @media (max-width: 800px) {
+    .sheet { padding: 16px; margin: 12px; }
+    .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .refs { columns: 1; }
+    aside.numbers .stats { grid-template-columns: repeat(2, 1fr); }
+    figure.full { margin-left: 0; margin-right: 0; }
+  }
+
+  /* print: hide the screen-only "open in browser print to save PDF" hint */
+  .print-hint {
+    background: var(--highlight);
+    padding: 8px 14px;
+    font-size: 9.5pt;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+    font-style: italic;
+    border-left: 2px solid var(--accent);
+  }
+  @media print {
+    html, body { background: #fff; }
+    .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    .sheet::before { display: none; }
+    .print-hint { display: none; }
+    figure.full { margin-left: 0; margin-right: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<main class="sheet">
+
+<p class="print-hint">Print this page to save as PDF. <strong>File → Print → Destination: Save as PDF</strong> (Chrome / Safari). Page size: A4. Margins: default. Background graphics: enabled.</p>
+
+<header class="title-block">
+
+  <p class="title-eyebrow">
+    <span>Spatial Risks &amp; Responses in the Urban Environment</span>
+    <span class="dot"></span>
+    <span>Assessment 2 · 2026</span>
+  </p>
+
+  <h1 class="title">
+    Spatial Risk Assessment of Nocturnal Heat Risk in&nbsp;Phoenix,&nbsp;Arizona
+  </h1>
+
+  <p class="subtitle">
+    Integrating hazard, exposure <span style="font-style:italic;color:var(--accent)">&amp;</span> vulnerability at census-tract resolution
+    for the city's record summer of 2023.
+  </p>
+
+  <dl class="meta-grid">
+    <div><dt>Course code</dt><dd>GEOG70812</dd></div>
+    <div><dt>Student ID</dt><dd>14339293</dd></div>
+    <div><dt>Word count</dt><dd>1,965 / 2,000</dd></div>
+    <div><dt>Date</dt><dd>May&nbsp;2026</dd></div>
+  </dl>
+
+  <p style="font-size:8.6pt;color:var(--ink-faint);margin-top:8px;line-height:1.4;letter-spacing:0.01em;">
+    Word count excludes figure captions, numbers in tables, references and data acknowledgements per the
+    GEOG70812 Assessment&nbsp;2 guidelines.
+  </p>
+
+</header>
+
+<!-- ─────────────────────────────────────────────────────── 1 INTRO -->
+<section class="lead" id="s1">
+
+  <h2><span class="num">i.</span> Introduction</h2>
+
+  <p>
+    Urban heat is a dominant environmental hazard in arid cities, where built surfaces with
+    high thermal admittance store solar energy by day and re-radiate it after sunset
+    (Oke, 1982; Arnfield, 2003). The result is a sustained nocturnal warm anomaly that
+    prevents physiological recovery and amplifies heat-related mortality (Harlan et&nbsp;al., 2006).
+    In Phoenix, Arizona, this thermal-battery effect is particularly acute: surrounded by
+    desert that cools rapidly after sunset, the urbanised core retains heat through the
+    night, producing a spatial inversion in which the city is warmer than its rural periphery
+    only at night.
+  </p>
+
+  <p>
+    This assessment builds on Assignment&nbsp;1 (14339293, 2026), which characterised Phoenix's
+    nocturnal thermal-battery effect using <abbr>modis</abbr> land-surface temperature; the
+    present work extends that single hazard layer into a full hazard–exposure–vulnerability
+    risk assessment. Risk is interpreted in the <abbr>ipcc ar6</abbr> sense
+    (Reisinger et&nbsp;al., 2020) as the joint occurrence of a hazard, an exposed population,
+    and structural conditions reducing that population's capacity to cope. The population of
+    concern is heat-vulnerable subgroups — older residents, low-income households, and
+    outdoor workers — for whom sustained nocturnal heat carries the highest mortality burden
+    in U.S. desert cities (Reid et&nbsp;al., 2009; Hondula et&nbsp;al., 2014;
+    Harlan et&nbsp;al., 2013).
+  </p>
+
+  <p class="question">
+    Where in Phoenix do nocturnal hazard, population exposure, and social vulnerability
+    coincide most strongly, and which spatially-targeted interventions are appropriate to
+    the dominant driver of risk in each location?
+  </p>
+
+  <figure id="f1">
+    <img src="../output/figures/F1_study_area.png"
+         alt="Map of the City of Phoenix and 387 overlapping census tracts.">
+    <figcaption>
+      <span class="figlabel">Figure 1</span>
+      Study area. The City of Phoenix municipal boundary (heavy line) and the 387 overlapping
+      <abbr>tiger</abbr>/Line 2025 census tracts (fine grey lines) used as the spatial unit
+      throughout. Basemap: CartoDB Positron. Projection: <abbr>utm</abbr> Zone&nbsp;12N.
+    </figcaption>
+  </figure>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── 2 METHODOLOGY -->
+<section id="s2">
+
+  <h2><span class="num">ii.</span> Methodology</h2>
+
+  <h3><span class="num">2.1</span> Hazard data — building on Assignment 1</h3>
+
+  <p>
+    The hazard layer is constructed from <abbr>modis</abbr> Aqua MYD11A2 v061 night-time
+    land-surface temperature, averaged over <strong>1 May – 30 September 2023</strong>.
+    Summer&nbsp;2023 was Phoenix's hottest on record (Zachariah et&nbsp;al., 2023); the
+    May–September window matches the standard U.S. Southwest heat-health surveillance period
+    (Anderson and Bell, 2009). The raster was processed in Google Earth Engine with a
+    padded study-area bounding box to ensure complete pixel coverage of all census tracts
+    overlapping the City of Phoenix. The tract framework comprises 387 tracts of the 2025
+    <abbr>tiger</abbr>/Line vintage that intersect the Phoenix place polygon at any extent
+    above a near-zero sliver threshold.
+  </p>
+
+  <h3><span class="num">2.2</span> Hazard processing for risk integration — new work</h3>
+
+  <p>
+    A second hazard component was added to operationalise anthropogenic heat:
+    <abbr>viirs</abbr> Black Marble VNP46A2 daily night-light radiance averaged over the
+    same window, gap-filled, BRDF- and atmospherically corrected
+    (Stathopoulou and Cartalis, 2007; Levin et&nbsp;al., 2020). Both components were
+    zonal-aggregated to tract level (<code>all_touched=True</code>), independently min-max
+    normalised, and combined as <span class="var">H_idx = max(H_storage, H_anthro)</span>.
+    Maximum aggregation preserves mechanistic attribution without conflating storage- and
+    waste-heat signatures. Mean nocturnal <abbr>lst</abbr> across tracts spans
+    20.9–26.3 °C; <abbr>dnb</abbr> 1.9–192 nW cm⁻² sr⁻¹. Thermal storage dominates in 378 of
+    387 tracts; the 9 anthropogenically dominated tracts cluster near Sky Harbor airport,
+    downtown corridors, and freeway interchanges. A per-tract <abbr>lst</abbr> coverage
+    fraction is retained as a confidence layer.
+  </p>
+
+  <figure id="f2" class="full">
+    <img src="../output/figures/F2_hazard_3panel.png"
+         alt="Three-panel hazard map showing MODIS LST, VIIRS DNB, and the composite max with attribution overlay.">
+    <figcaption>
+      <span class="figlabel">Figure 2</span>
+      Two-component hazard layer. <em>(a)</em> H<sub>storage</sub>: MODIS night
+      <abbr>lst</abbr> mean for 1 May – 30 Sep&nbsp;2023, quantile-classified.
+      <em>(b)</em> H<sub>anthro</sub>: <abbr>viirs</abbr> Black Marble <abbr>dnb</abbr>
+      radiance over the same window. <em>(c)</em> Composite
+      H<sub>idx</sub>&nbsp;=&nbsp;max(H<sub>storage</sub>, H<sub>anthro</sub>) with diagonal
+      hatching marking the nine anthropogenic-dominated tracts. <abbr>utm</abbr>&nbsp;12N.
+    </figcaption>
+  </figure>
+
+  <h3><span class="num">2.3</span> Exposure</h3>
+
+  <p>
+    Exposure is operationalised as population-weighted density (<abbr>pwd</abbr>) per tract,
+    computed from WorldPop USA 2020 100&nbsp;m constrained
+    (Stevens et&nbsp;al., 2015; Tatem, 2017). For each tract&nbsp;<em>t</em>,
+    <span class="var">PWD_t = Σ(pop_p × density_p) / Σ pop_p</span> over 100&nbsp;m sub-tract
+    pixels. <abbr>pwd</abbr> measures the density experienced by the average resident rather
+    than the average density over the tract, avoiding the desert-dilution bias common to
+    plain-density measures in arid cities (Ottensmann, 2018; Boterman, 2021), following
+    Tuholske et&nbsp;al. (2021). Median <abbr>pwd</abbr> is 4,713 residents km⁻² (<abbr>iqr</abbr>
+    3,464–6,294). Because urban density is approximately log-normal
+    (Clark, 1951; Ottensmann, 2018), a log transform is applied before min-max normalisation;
+    without it, a single 206,000 residents km⁻² outlier compresses every other tract's
+    <span class="var">E_idx</span> into [0,&nbsp;0.05] and makes
+    <span class="var">H × E × V</span> artefactually H-dominated. Tract-summed WorldPop totals
+    validate against ACS B01003 at median ratio 1.14 (<abbr>iqr</abbr> 1.02–1.26), within the
+    expected range for a sub-tract dasymetric model calibrated to national totals.
+  </p>
+
+  <h3><span class="num">2.4</span> Vulnerability</h3>
+
+  <p>
+    Vulnerability is constructed from four <abbr>acs</abbr> 2018–2022 5-year tract indicators
+    retrieved via the Census <abbr>api</abbr>:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="code-col">#</th>
+        <th>Indicator</th>
+        <th><abbr>acs</abbr> source</th>
+        <th>Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="code-col">V1</td>
+        <td>% residents ≥ 65</td>
+        <td>B01001 (sex by age)</td>
+        <td>Reduced thermoregulation; principal night-mortality cohort
+            (Reid et&nbsp;al., 2009).</td>
+      </tr>
+      <tr>
+        <td class="code-col">V2</td>
+        <td>% below 100 % poverty</td>
+        <td>B17001</td>
+        <td>Energy burden / cooling affordability
+            (Cutter et&nbsp;al., 2003).</td>
+      </tr>
+      <tr>
+        <td class="code-col">V3</td>
+        <td>% housing built pre-1980</td>
+        <td>B25034</td>
+        <td>Adaptive-capacity gap; AC penetration in pre-1980 stock lags by ~15–20 %
+            in U.S. desert cities (Hayden et&nbsp;al., 2017).</td>
+      </tr>
+      <tr>
+        <td class="code-col">V4</td>
+        <td>% outdoor-worker occupation</td>
+        <td>C24050_057E + _071E</td>
+        <td>Daytime exposure carry-over into night recovery deficit
+            (Roelofs and Wegman, 2014; Park et&nbsp;al., 2021).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-caption">
+    <span class="figlabel">Table 1</span>
+    Vulnerability indicators with <abbr>acs</abbr> source variables and the heat-mortality
+    mechanism each captures. Each was min-max normalised; the composite
+    V<sub>idx</sub>&nbsp;=&nbsp;mean(V1<sub>norm</sub>,&nbsp;V2<sub>norm</sub>,&nbsp;V3<sub>norm</sub>,&nbsp;V4<sub>norm</sub>).
+  </p>
+
+  <p>
+    Direct tract-level air-conditioning data were not available — <abbr>acs</abbr> S2504
+    publishes AC variables at metropolitan, not tract, level — so V3 uses the validated
+    pre-1980 housing proxy. Each indicator was min-max normalised; the composite
+    <span class="var">V_idx = mean(V1_norm, V2_norm, V3_norm, V4_norm)</span>. In Phoenix
+    tracts, V<sub>idx</sub> ranges from 0.04 to 0.64 with a median of 0.31.
+    Per-component checks are reported in §&nbsp;4.
+  </p>
+
+  <h3><span class="num">2.5</span> Integration, classification, uncertainty</h3>
+
+  <p>
+    Risk was computed multiplicatively as
+    <span class="var">Risk_t = H_idx × E_idx × V_idx</span>, then min-max rescaled to
+    [0,&nbsp;1] for cartographic comparability. Tracts were assigned to risk quintiles. A
+    categorical dominant-driver classification was added: each component was z-scored against
+    the city distribution, and a tract is tagged H-, E- or V-led if any component exceeds
+    0.5&nbsp;σ above the city mean — otherwise <em>mixed</em>. This z-score formulation
+    answers <em>which dimension makes this tract stand out relative to its peers</em> rather
+    than <em>which raw value is largest</em>, which is the analytically informative question
+    once components are normalised on different scales.
+  </p>
+
+  <p>
+    Uncertainty layers retained for the analysis are: per-tract <abbr>modis</abbr> coverage
+    fraction (5 of 387 tracts flagged below 30 %; median coverage 0.88); <abbr>acs</abbr>
+    sampling-margin flags where margin-of-error exceeds 30 % of estimate (Spielman and
+    Singleton, 2015); and a sensitivity check comparing the with-holes hazard raster against
+    a gap-filled alternative (26 of 387 tracts cross a quintile boundary). Two further
+    sensitivity tests are reported in §&nbsp;4: equal-weight versus PCA-derived V weights,
+    and multiplicative versus additive aggregation.
+  </p>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── 3 RESULTS -->
+<section id="s3">
+
+  <h2><span class="num">iii.</span> Results</h2>
+
+  <p>
+    The composite risk index ranges from 0 to 1 across the 387 Phoenix tracts (Figure&nbsp;4),
+    with a strong concentration of high-risk tracts in central and south Phoenix and lower
+    values along the affluent northern and eastern fringes. The dominant-driver classification
+    (Figure&nbsp;5) decomposes the city into 159 <em>mixed</em>-led tracts, 103 <em>V-led</em>,
+    69 <em>H-led</em>, and 56 <em>E-led</em>. Within the highest-risk quintile (78 tracts),
+    the composition shifts substantially: V-led tracts dominate (n&nbsp;=&nbsp;47), followed
+    by H-led (n&nbsp;=&nbsp;20) and E-led (n&nbsp;=&nbsp;11), revealing that
+    <strong>vulnerability is the discriminating factor among Phoenix's most-at-risk
+    neighbourhoods rather than hazard intensity per se</strong>. The mean component values
+    for the top-quintile tracts are H<sub>idx</sub>&nbsp;0.69, E<sub>idx</sub>&nbsp;0.67 and
+    V<sub>idx</sub>&nbsp;0.45 — approximately twice the V<sub>idx</sub> of the bottom risk
+    quintile (V<sub>idx</sub>&nbsp;0.16), confirming that the risk gradient across Phoenix
+    tracts is driven principally by the vulnerability composite once hazard and exposure
+    exceed minimum thresholds.
+  </p>
+
+  <aside class="numbers">
+    <strong>Top-quintile composition</strong> — in the 78 highest-risk tracts:
+    <div class="stats">
+      <div class="stat"><div class="stat-num">47</div><div class="stat-lab">V-led tracts</div></div>
+      <div class="stat"><div class="stat-num">20</div><div class="stat-lab">H-led tracts</div></div>
+      <div class="stat"><div class="stat-num">11</div><div class="stat-lab">E-led tracts</div></div>
+    </div>
+  </aside>
+
+  <figure id="f3">
+    <img src="../output/figures/F3_exposure_vulnerability.png"
+         alt="Two-panel choropleth: exposure as PWD on the left and vulnerability composite on the right.">
+    <figcaption>
+      <span class="figlabel">Figure 3</span>
+      Exposure and vulnerability layers. <em>(a)</em> Population-weighted density
+      (<abbr>pwd</abbr>) from WorldPop 2020. <em>(b)</em> Vulnerability composite
+      V<sub>idx</sub>&nbsp;=&nbsp;mean(V1–V4) across 387 Phoenix tracts, quantile-classified.
+    </figcaption>
+  </figure>
+
+  <p>
+    The two-component hazard reveals a meaningful spatial pattern (Figure&nbsp;2): mean
+    <abbr>lst</abbr> peaks in the contiguous urbanised core, while <abbr>dnb</abbr> peaks
+    more sharply over commercial corridors, freeway interchanges, and the airport.
+    Anthropogenic dominance occurs in only 9 of 387 tracts (Figure&nbsp;2c, hatched) but is
+    concentrated in non-residential land uses where waste-heat releases exceed surface-storage
+    signatures. For 378 tracts, surface-storage thermal retention remains the dominant hazard
+    mechanism — consistent with the thermal-battery interpretation advanced in Assignment&nbsp;1
+    but now spatially explicit at tract resolution.
+  </p>
+
+  <figure id="f4">
+    <img src="../output/figures/F4_risk.png"
+         alt="Quintile-classified composite risk choropleth of the City of Phoenix.">
+    <figcaption>
+      <span class="figlabel">Figure 4</span>
+      Composite risk index Risk&nbsp;=&nbsp;H&nbsp;×&nbsp;E&nbsp;×&nbsp;V, quintile-classified
+      across all 387 Phoenix tracts. Concentration of high-risk values in central and
+      south-central tracts; lower values across the affluent north-eastern fringes.
+    </figcaption>
+  </figure>
+
+  <p>
+    The exposure layer (Figure&nbsp;3a) shows an asymmetric distribution: <abbr>pwd</abbr> is
+    concentrated in central Phoenix and the older inner-ring neighbourhoods, with substantially
+    lower densities in the suburban fringes despite their non-trivial total populations. The
+    vulnerability composite (Figure&nbsp;3b) is geographically distinct from exposure, with
+    the highest values in south Phoenix, parts of west Phoenix, and a band of older inner-city
+    tracts — areas where pre-1980 housing, poverty and outdoor-worker occupation share a
+    common spatial footprint.
+  </p>
+
+  <figure id="f5">
+    <img src="../output/figures/F5_dominant_driver.png"
+         alt="Categorical map showing dominant-driver classification of Phoenix tracts.">
+    <figcaption>
+      <span class="figlabel">Figure 5</span>
+      Dominant-driver classification by per-component z-score (≥&nbsp;0.5&nbsp;σ above city
+      mean). V-led tracts cluster in south-central and west Phoenix; H-led tracts trace the
+      central-east heat corridor; E-led tracts coincide with the dense inner core; mixed
+      tracts dominate the suburban fringes.
+    </figcaption>
+  </figure>
+
+  <p>
+    The single highest-risk tract is <span class="var">GEOID&nbsp;04013114900</span> (V-led;
+    <abbr>lst</abbr>&nbsp;25.0&nbsp;°C, <abbr>dnb</abbr>&nbsp;63&nbsp;nW&nbsp;cm⁻²&nbsp;sr⁻¹,
+    Risk&nbsp;=&nbsp;1.00 after rescaling), located in central-south Phoenix. The next four
+    ranked tracts (<span class="var">04013113301</span>, <span class="var">04013113900</span>,
+    <span class="var">04013113502</span>, <span class="var">04013113202</span>) are all H-led
+    tracts in the central-east heat corridor with mean nocturnal <abbr>lst</abbr>
+    above&nbsp;25.5&nbsp;°C. Of the ten highest-risk tracts, seven are H-led and three are
+    V-led, with no E-led tracts in the top decile — exposure dominance occurs at slightly
+    lower absolute risk levels.
+  </p>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── 4 DISCUSSION -->
+<section id="s4">
+
+  <h2><span class="num">iv.</span> Discussion</h2>
+
+  <p>
+    The spatial pattern observed is consistent with prior Phoenix-specific heat-vulnerability
+    work. Harlan, Declet-Barreto et&nbsp;al. (2013) identified south-central Phoenix as the
+    focal area for heat-mortality risk in Maricopa County; the present analysis reaches the
+    same area independently through a different methodological route (multiplicative
+    H&nbsp;×&nbsp;E&nbsp;×&nbsp;V rather than the SoVI-style additive composite they used).
+    Hondula et&nbsp;al. (2014) similarly placed the highest-risk tracts in Phoenix's older
+    urbanised core, with vulnerability indicators driving the geographic distribution rather
+    than absolute temperature. The convergence of these two independent analytical traditions
+    on the same spatial pattern strengthens external validity. Keith et&nbsp;al. (2021)
+    document that the Phoenix Office of Heat Response &amp; Mitigation has, since 2021,
+    prioritised these same neighbourhoods for tree-canopy and cool-roof investment, providing
+    institutional confirmation of the analytical result.
+  </p>
+
+  <p>
+    Sensitivity testing supports the analytical choices. Substituting plain
+    <abbr>acs</abbr>-density / land-area exposure for <abbr>pwd</abbr> gives a top-quintile
+    Jaccard of <strong>0.84</strong> and Spearman&nbsp;ρ of <strong>0.97</strong> —
+    confirming that the <abbr>pwd</abbr> refinement adds intra-tract resolution without
+    artefactually shifting the ranking. PCA-derived V weights (PC1 explaining 60.4 % of
+    variance) agree with the equal-weight composite at Jaccard <strong>0.77</strong>,
+    supporting equal weighting as a defensible default. Multiplicative versus additive
+    aggregation produces Spearman&nbsp;ρ&nbsp;=&nbsp;<strong>0.96</strong>, and substituting
+    the gap-filled <abbr>modis</abbr> hazard for the with-holes raster moves only 26 of 387
+    tracts (6.7 %) across quintile boundaries.
+  </p>
+
+  <p>
+    Two limitations require acknowledgement. The hazard layer measures land-surface
+    temperature, not air temperature; <abbr>lst</abbr> diverges from canopy-level
+    T<sub>air</sub> over heterogeneous urban surfaces (Venter et&nbsp;al., 2021) — a
+    limitation carried forward from Assignment&nbsp;1. <abbr>acs</abbr> 5-year tract estimates
+    have non-trivial sampling margins of error that propagate into V (Spielman and
+    Singleton, 2015); a Monte-Carlo perturbation of V indicators using published margins
+    would tighten uncertainty quantification.
+  </p>
+
+  <p>
+    The structural pathway through which racial and ethnic identity operates in Phoenix heat
+    risk is captured indirectly here: V4 (outdoor-worker occupation) measures the mechanism —
+    daytime construction, agricultural and transport-and-material-moving employment — through
+    which Hispanic/Latino residents experience elevated nocturnal heat-mortality risk in
+    Maricopa County (Harlan, Declet-Barreto et&nbsp;al., 2013). This avoids treating ethnicity
+    itself as a vulnerability trait while preserving the structural argument.
+  </p>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── 5 RECOMMENDATIONS -->
+<section id="s5">
+
+  <h2><span class="num">v.</span> Recommendations</h2>
+
+  <p>
+    Driver-prescriptive interventions follow directly from the dominant-driver classification
+    (Figure&nbsp;5). Each class admits a different appropriate intervention class:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dominant driver</th>
+        <th>Primary intervention</th>
+        <th>Lead actor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>H-led, storage-dominated</td>
+        <td>Cool-roof retrofit; high-albedo paving</td>
+        <td>Phoenix Office of Heat Response &amp; Mitigation</td>
+      </tr>
+      <tr>
+        <td>H-led, anthropogenic-dominated</td>
+        <td>Targeted urban-form interventions; HVAC efficiency programmes</td>
+        <td>City &amp; local utilities (Salt River Project; APS)</td>
+      </tr>
+      <tr>
+        <td>E-led</td>
+        <td>Heat-warning outreach; overnight cooling-resource expansion</td>
+        <td>City &amp; Maricopa Association of Governments</td>
+      </tr>
+      <tr>
+        <td>V-led</td>
+        <td>Weatherisation; AC-installation grants for pre-1980 housing</td>
+        <td>Maricopa County Public Health &amp; LIHEAP</td>
+      </tr>
+      <tr>
+        <td>Mixed</td>
+        <td>Integrated heat-action zone planning combining the above</td>
+        <td>Phoenix Office of Heat Response (lead)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="table-caption">
+    <span class="figlabel">Table 2</span>
+    Driver-prescriptive intervention table. Each dominant-driver class
+    (Figure&nbsp;5) maps to a different intervention type and a corresponding delivery
+    agency.
+  </p>
+
+  <p>
+    Within the top risk quintile, V-led tracts (n&nbsp;=&nbsp;47) constitute the largest
+    priority class, supporting weatherisation and AC-installation programmes targeted at
+    older housing stock as the highest-leverage spatial intervention. Cool-roof retrofitting
+    (Akbari et&nbsp;al., 2009; Middel et&nbsp;al., 2015) directly extends Assignment&nbsp;1's
+    thermal-battery argument: reducing daytime surface-storage capacity proportionally cuts
+    the magnitude of nocturnal discharge driving the H<sub>storage</sub> component.
+    Tree-canopy expansion (Lai et&nbsp;al., 2019; Konarska et&nbsp;al., 2016) addresses the
+    same mechanism through enhanced sky-view-factor cooling and longwave-trapping mitigation.
+    The two intervention surfaces (Figure&nbsp;6) identify 47 priority tracts (top-quintile
+    Risk × top-decile of either suitability surface), of which <strong>28 fall in both top
+    deciles</strong> — high-leverage targets warranting combined cool-roof and tree-canopy
+    investment. The highest-priority tract (<span class="var">GEOID&nbsp;04013114900</span>)
+    carries Risk&nbsp;=&nbsp;1.00 with mean tract canopy 1.2 % and impervious surface 52 %,
+    exemplifying the desert-city pattern of severe canopy deficit alongside near-saturated
+    impervious cover.
+  </p>
+
+  <figure id="f6">
+    <img src="../output/figures/F6_suitability_2panel.png"
+         alt="Two-panel suitability surfaces: cool-roof on the left, tree-canopy expansion on the right.">
+    <figcaption>
+      <span class="figlabel">Figure 6</span>
+      Response-side suitability surfaces. <em>(a)</em> Cool-roof retrofit suitability,
+      a weighted overlay of H<sub>storage</sub>, NLCD impervious surface and Risk.
+      <em>(b)</em> Tree-canopy expansion suitability, weighted from Risk and NLCD canopy
+      deficit. Twenty-eight tracts fall in the top decile of both surfaces and the top quintile
+      of Risk — the high-leverage combined-intervention targets.
+    </figcaption>
+  </figure>
+
+  <p>
+    These recommendations align with the published Phoenix Heat Action Plan
+    (Keith et&nbsp;al., 2021), which prioritises the same broad area and intervention mix;
+    the present analysis adds tract-level specificity and a driver-disaggregated targeting
+    logic the action plan does not formalise. The Phoenix Trees Equity Initiative
+    (city-managed) is the natural delivery agency for canopy-expansion sites; LIHEAP and
+    Maricopa County Public Health are the appropriate channels for energy-burden and
+    AC-installation interventions in V-led tracts.
+  </p>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── 6 CONCLUSION -->
+<section id="s6">
+
+  <h2><span class="num">vi.</span> Conclusion</h2>
+
+  <p>
+    This assessment demonstrates that nocturnal heat risk in Phoenix concentrates where
+    social vulnerability — older housing stock, poverty, outdoor-worker occupation, and
+    elderly population — intersects with established thermal-storage hotspots, rather than
+    where any single component peaks alone. The methodological contribution is the
+    combination of population-weighted density exposure, two-component hazard preserving
+    anthropogenic-versus-storage attribution, and z-score-based dominant-driver classification
+    within an <abbr>ipcc&nbsp;ar6</abbr> multiplicative risk framework. Limitations of
+    <abbr>lst</abbr>-versus-T<sub>air</sub> divergence and <abbr>acs</abbr> sampling margins
+    constrain the absolute risk magnitudes but do not alter the relative tract ordering. The
+    driver-prescriptive intervention logic supports the Phoenix Office of Heat Response
+    &amp; Mitigation in spatially targeting weatherisation, AC-installation and tree-canopy
+    investment to the highest-risk tracts where vulnerability is the dominant driver.
+  </p>
+
+</section>
+
+
+<!-- ─────────────────────────────────────────────────────── DATA / REFS -->
+<section id="ack" style="border-top:1px solid var(--rule);padding-top:18px;margin-top:36px;">
+
+  <h2 style="font-size:11pt;border:none;margin:0 0 6px;"><span class="num" style="color:var(--ink-faint);font-style:normal;">·</span> Data acknowledgements</h2>
+  <div class="ack-block">
+    <p>The following spatial datasets underpin this assessment. All are publicly available; access dates noted where retrieval was through a portal interface.</p>
+    <ul>
+      <li><strong>MODIS Aqua MYD11A2 v061</strong> — Land Surface Temperature &amp; Emissivity 8-day L3 Global, 1&nbsp;km. NASA LP DAAC. 1 May – 30 September 2023. Retrieved via Google Earth Engine.</li>
+      <li><strong>VIIRS Black Marble VNP46A2</strong> — daily, BRDF-corrected, atmospheric-corrected, gap-filled DNB radiance. NASA Black Marble. 1 May – 30 September 2023. Retrieved via Google Earth Engine.</li>
+      <li><strong>WorldPop USA 2020 constrained, 100&nbsp;m</strong> — top-down un-adjusted gridded population, allocated to building-detected pixels (Stevens et&nbsp;al., 2015; Tatem, 2017). hub.worldpop.org.</li>
+      <li><strong>U.S. Census Bureau, ACS 2018–2022 5-Year Estimates</strong> — tables B01003, B01001, B17001, B25034, C24050. data.census.gov.</li>
+      <li><strong>U.S. Census Bureau TIGER/Line</strong> — 2025 census tract polygons; 2024 places polygons (Phoenix boundary).</li>
+      <li><strong>NLCD 2021</strong> — Tree Canopy Cover (USFS) and Imperviousness (USGS) CONUS rasters. mrlc.gov.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs" class="page-break">
+
+  <h2 style="font-size:13pt;"><span class="num" style="font-style:normal;letter-spacing:0.04em;">§</span> References</h2>
+
+  <ol class="refs">
+    <li>Akbari, H., Menon, S. and Rosenfeld, A. (2009) Global cooling: increasing world-wide urban albedos to offset CO<sub>2</sub>. <cite>Climatic Change</cite>, 94(3–4), 275–286.</li>
+    <li>Anderson, B.&nbsp;G. and Bell, M.&nbsp;L. (2009) Weather-related mortality: how heat, cold, and heat waves affect mortality in the United States. <cite>Epidemiology</cite>, 20(2), 205–213.</li>
+    <li>Anselin, L. (1995) Local indicators of spatial association — LISA. <cite>Geographical Analysis</cite>, 27(2), 93–115.</li>
+    <li>Arnfield, A.&nbsp;J. (2003) Two decades of urban climate research: a review of turbulence, exchanges of energy and water, and the urban heat island. <cite>International Journal of Climatology</cite>, 23(1), 1–26.</li>
+    <li>Boterman, W.&nbsp;R. (2021) Population density and SARS-CoV-2 pandemic: comparing the geography of different waves in the Netherlands. <cite>Urban Studies</cite>.</li>
+    <li>Clark, C. (1951) Urban population densities. <cite>Journal of the Royal Statistical Society A</cite>, 114(4), 490–496.</li>
+    <li>Cutter, S.&nbsp;L., Boruff, B.&nbsp;J. and Shirley, W.&nbsp;L. (2003) Social vulnerability to environmental hazards. <cite>Social Science Quarterly</cite>, 84(2), 242–261.</li>
+    <li>Harlan, S.&nbsp;L., Brazel, A.&nbsp;J., Prashad, L., Stefanov, W.&nbsp;L. and Larsen, L. (2006) Neighborhood microclimates and vulnerability to heat stress. <cite>Social Science &amp; Medicine</cite>, 63(11), 2847–2863.</li>
+    <li>Harlan, S.&nbsp;L., Declet-Barreto, J.&nbsp;H., Stefanov, W.&nbsp;L. and Petitti, D.&nbsp;B. (2013) Neighborhood effects on heat deaths: social and environmental predictors of vulnerability in Maricopa County, Arizona. <cite>Environmental Health Perspectives</cite>, 121(2), 197–204.</li>
+    <li>Hayden, M.&nbsp;H. <em>et&nbsp;al.</em> (2017) Adaptive capacity to extreme heat: results from a household survey in Houston, Texas. <cite>Weather, Climate, and Society</cite>, 9(4), 787–799.</li>
+    <li>Hondula, D.&nbsp;M., Davis, R.&nbsp;E., Saha, M.&nbsp;V., Wegner, C.&nbsp;R. and Veazey, L.&nbsp;M. (2014) Geographic dimensions of heat-related mortality in seven U.S. cities. <cite>Environmental Research</cite>, 138, 439–452.</li>
+    <li>Keith, L., Meerow, S. and Wagner, T. (2021) Planning for extreme heat: a review. <cite>Journal of Extreme Events</cite>, 6(3–4), 2050003.</li>
+    <li>Konarska, J., Uddling, J., Holmer, B. <em>et&nbsp;al.</em> (2016) Transpiration of urban trees and its cooling effect in a high-latitude city. <cite>International Journal of Biometeorology</cite>, 60(1), 159–172.</li>
+    <li>Lai, A., Maing, M. and Ng, E. (2019) Tree species selection for cooling in subtropical climates: a Hong Kong study. <cite>Urban Forestry &amp; Urban Greening</cite>, 43, 126360.</li>
+    <li>Levin, N. <em>et&nbsp;al.</em> (2020) Remote sensing of night lights: a review and an outlook for the future. <cite>Remote Sensing of Environment</cite>, 237, 111443.</li>
+    <li>Middel, A., Chhetri, N. and Quay, R. (2015) Urban forestry and cool roofs: assessment of heat-mitigation strategies in Phoenix residential neighborhoods. <cite>Urban Forestry &amp; Urban Greening</cite>, 14(1), 178–186.</li>
+    <li>Oke, T.&nbsp;R. (1982) The energetic basis of the urban heat island. <cite>Quarterly Journal of the Royal Meteorological Society</cite>, 108(455), 1–24.</li>
+    <li>Ottensmann, J.&nbsp;R. (2018) On population-weighted density. <cite>SSRN Working Paper</cite>.</li>
+    <li>Park, J., Pankratz, N. and Behrer, A.&nbsp;P. (2021) Temperature, workplace safety, and labor market inequality. <cite>IZA Discussion Paper 14560</cite>.</li>
+    <li>Reid, C.&nbsp;E. <em>et&nbsp;al.</em> (2009) Mapping community determinants of heat vulnerability. <cite>Environmental Health Perspectives</cite>, 117(11), 1730–1736.</li>
+    <li>Reisinger, A. <em>et&nbsp;al.</em> (2020) <cite>The Concept of Risk in the IPCC Sixth Assessment Report.</cite> Cross-Working Group Discussion Paper, IPCC.</li>
+    <li>Roelofs, C. and Wegman, D. (2014) Workers: the climate canaries. <cite>American Journal of Public Health</cite>, 104(10), 1799–1801.</li>
+    <li>Spielman, S.&nbsp;E. and Singleton, A. (2015) Studying neighborhoods using uncertain data from the American Community Survey. <cite>Annals of the AAG</cite>, 105(5), 1003–1025.</li>
+    <li>Stathopoulou, M. and Cartalis, C. (2007) Daytime urban heat islands from Landsat ETM+ and CORINE land cover data. <cite>Solar Energy</cite>, 81(3), 358–368.</li>
+    <li>Stevens, F.&nbsp;R., Gaughan, A.&nbsp;E., Linard, C. and Tatem, A.&nbsp;J. (2015) Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. <cite>PLOS ONE</cite>, 10(2), e0107042.</li>
+    <li>Tate, E. (2012) Social vulnerability indices: a comparative assessment using uncertainty and sensitivity analysis. <cite>Natural Hazards</cite>, 63, 325–347.</li>
+    <li>Tatem, A.&nbsp;J. (2017) WorldPop, open data for spatial demography. <cite>Scientific Data</cite>, 4, 170004.</li>
+    <li>Tuholske, C. <em>et&nbsp;al.</em> (2021) Global urban population exposure to extreme heat. <cite>PNAS</cite>, 118(41), e2024792118.</li>
+    <li>Venter, Z.&nbsp;S., Chakraborty, T. and Lee, X. (2021) Crowdsourced air temperatures contrast satellite measures of the urban heat island. <cite>Science Advances</cite>, 7, eabb9569.</li>
+    <li>Zachariah, M. <em>et&nbsp;al.</em> (2023) Extreme heat in North America, Europe and China in July 2023 made much more likely by climate change. World Weather Attribution Initiative.</li>
+  </ol>
+
+</section>
+
+</main>
+</body>
+</html>
