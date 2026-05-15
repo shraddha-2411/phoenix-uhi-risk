@@ -78,14 +78,17 @@ print(f"Merged priority_reason; {g['priority_reason'].notna().sum()} priority tr
 # Some columns may have been laundered when the shapefile mirror was written;
 # but the GeoJSON source has full names, so we use those.
 
-# ---------- F1: Study area — tract polygons only (no thematic attributes) ----------
-# Locator/structural map. Only GEOID + NAMELSAD; intentionally no thematic data
-# so the user does not accidentally symbolise on a stale field.
-g1 = g.copy()
+# ---------- F1: Study area — Phoenix municipal boundary ----------
+# F1 in the matplotlib figure shows the City of Phoenix polygon (heavy
+# black outline) for the locator map. The boundary is sourced from the
+# TIGER/Line 2024 Arizona "places" shapefile, filtered to NAME == "Phoenix".
+PLACES = ROOT / "data" / "raw" / "phoenix_boundary" / "tl_2024_04_place.shp"
+places = gpd.read_file(PLACES)
+phoenix = places[places["NAME"] == "Phoenix"].copy().to_crs("EPSG:32612")
 write_layer(
-    g1,
-    KEEP_BASE,  # GEOID + NAMELSAD + geometry only
-    "F1_study_area_tracts",
+    phoenix,
+    ["NAME", "NAMELSAD", "GEOID", "ALAND", "AWATER"],
+    "F1_phoenix_boundary",
 )
 
 # ---------- F2a: MODIS night LST (H_idx input) ----------
