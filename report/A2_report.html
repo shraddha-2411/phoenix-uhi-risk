@@ -397,8 +397,8 @@
     column-gap: 20px;
     column-rule: 1px solid var(--rule-soft);
     column-fill: auto;
-    font-size: 8.4pt;
-    line-height: 1.32;
+    font-size: 8.1pt;
+    line-height: 1.28;
     margin: 12px 0 0;
     padding: 0;
     list-style: none;
@@ -493,7 +493,7 @@
   <dl class="meta-grid">
     <div><dt>Course code</dt><dd>GEOG70812</dd></div>
     <div><dt>Student ID</dt><dd>14339293</dd></div>
-    <div><dt>Word count</dt><dd>1,999 / 2,000</dd></div>
+    <div><dt>Word count</dt><dd>1,998 / 2,000</dd></div>
     <div><dt>Date</dt><dd>May&nbsp;2026</dd></div>
   </dl>
 
@@ -577,13 +577,12 @@
   <p>
     <abbr>viirs</abbr> Black Marble VNP46A2 night-light radiance was acquired to
     operationalise anthropogenic heat
-    (Stathopoulou and Cartalis, 2007; Levin et&nbsp;al., 2020). Two findings led to its
-    <strong>principled exclusion</strong> from H<sub>idx</sub>. First,
-    <abbr>dnb</abbr> peaks over Sky Harbor airport, downtown commercial corridors and
-    freeway interchanges — non-residential locations where the residential receptor is
-    absent (Sailor, 2011) — making high-<abbr>dnb</abbr> tracts inconsistent with
-    residential heat risk. Second, °C and nW cm⁻² sr⁻¹ are incommensurable; combining them
-    via <code>max()</code> of normalised ranks would assert a top-30 % <abbr>dnb</abbr>
+    (Stathopoulou and Cartalis, 2007; Levin et&nbsp;al., 2020) but was
+    <strong>excluded from H<sub>idx</sub> on principled grounds</strong>. First,
+    <abbr>dnb</abbr> peaks over Sky Harbor airport, downtown corridors and freeway
+    interchanges — non-residential locations where the residential receptor is absent
+    (Sailor, 2011). Second, °C and nW cm⁻² sr⁻¹ are incommensurable; combining via
+    <code>max()</code> of normalised ranks would assert a top-30 % <abbr>dnb</abbr>
     equivalence to top-30 % <abbr>lst</abbr> without physical basis.
     <span class="var">H_idx</span> is therefore the min-max-normalised MODIS night
     <abbr>lst</abbr> mean only; <abbr>dnb</abbr> is retained as a contextual panel
@@ -852,24 +851,24 @@
   </p>
 
   <p>
-    Three limitations require acknowledgement. The hazard layer measures land-surface
-    temperature, not air temperature; <abbr>lst</abbr> diverges from canopy-level
-    T<sub>air</sub> over heterogeneous urban surfaces (Venter et&nbsp;al., 2021) — a
-    limitation carried forward from Assignment&nbsp;1. <abbr>acs</abbr> 5-year tract estimates
-    have non-trivial sampling margins of error that propagate into V (Spielman and
-    Singleton, 2015). Anthropogenic waste-heat flux (Sailor, 2011) was excluded from
-    H<sub>idx</sub> on principled grounds (§&nbsp;2.2); advective spillover from
-    non-residential <abbr>dnb</abbr>-bright cells into adjacent residential tracts remains
-    unmodelled and would require a dispersion kernel to quantify.
+    Three limitations require acknowledgement. <abbr>lst</abbr> diverges from canopy-level
+    T<sub>air</sub> over heterogeneous urban surfaces (Venter et&nbsp;al., 2021) — carried
+    forward from Assignment&nbsp;1. <abbr>acs</abbr> 5-year tract estimates carry sampling
+    margins of error that propagate into V (Spielman and Singleton, 2015). Anthropogenic
+    waste-heat (Sailor, 2011) was excluded from H<sub>idx</sub> (§&nbsp;2.2); advective
+    spillover from <abbr>dnb</abbr>-bright non-residential cells into adjacent residential
+    tracts remains unmodelled.
   </p>
 
   <p>
     The structural pathway through which racial and ethnic identity operates in Phoenix heat
     risk is captured indirectly here: V4 (outdoor-worker occupation) measures the mechanism —
     daytime construction, agricultural and transport-and-material-moving employment — through
-    which Hispanic/Latino residents experience elevated nocturnal heat-mortality risk in
-    Maricopa County (Harlan, Declet-Barreto et&nbsp;al., 2013). This avoids treating ethnicity
-    itself as a vulnerability trait while preserving the structural argument.
+    which Hispanic/Latino residents (<strong>48 % of Arizona's outdoor workforce despite
+    being 32 % of the state population</strong>; Broadbent et&nbsp;al., 2021) experience
+    elevated nocturnal heat-mortality risk in Maricopa County (Harlan, Declet-Barreto
+    et&nbsp;al., 2013). This avoids treating ethnicity itself as a vulnerability trait while
+    preserving the structural argument.
   </p>
 
 </section>
@@ -924,21 +923,19 @@
   </p>
 
   <p>
-    Within the top risk quintile, V-led tracts (n&nbsp;=&nbsp;48) constitute the largest
-    priority class, supporting weatherisation and AC-installation programmes targeted at
-    older housing stock as the highest-leverage spatial intervention. Cool-roof retrofitting
-    (Akbari et&nbsp;al., 2009; Middel et&nbsp;al., 2015) directly extends Assignment&nbsp;1's
-    thermal-battery argument: reducing daytime surface-storage capacity proportionally cuts
-    the magnitude of nocturnal discharge driving the H<sub>idx</sub> component.
+    Within the top risk quintile, V-led tracts (n&nbsp;=&nbsp;48) are the largest priority
+    class, with weatherisation and AC-installation grants for older housing the
+    highest-leverage intervention. Cool-roof retrofitting (Akbari et&nbsp;al., 2009;
+    Middel et&nbsp;al., 2015) directly extends Assignment&nbsp;1's thermal-battery
+    argument: reducing daytime storage cuts nocturnal discharge driving H<sub>idx</sub>.
     Tree-canopy expansion (Lai et&nbsp;al., 2019; Konarska et&nbsp;al., 2016) addresses the
-    same mechanism through enhanced sky-view-factor cooling and longwave-trapping mitigation.
-    The two intervention surfaces (Figure&nbsp;6) identify 46 priority tracts (top-quintile
-    Risk × top-decile of either suitability surface), of which <strong>28 fall in both top
-    deciles</strong> — high-leverage targets warranting combined cool-roof and tree-canopy
-    investment. The highest-priority tract (<span class="var">GEOID&nbsp;04013114900</span>)
-    carries Risk&nbsp;=&nbsp;1.00 with mean tract canopy 1.2 % and impervious surface 52 %,
-    exemplifying the desert-city pattern of severe canopy deficit alongside near-saturated
-    impervious cover.
+    same mechanism through sky-view-factor cooling. The two intervention surfaces
+    (Figure&nbsp;6) identify 46 priority tracts (top-quintile Risk × top-decile of either
+    surface), of which <strong>28 fall in both top deciles</strong> —
+    combined-intervention targets. The highest-priority tract
+    (<span class="var">GEOID&nbsp;04013114900</span>) carries Risk&nbsp;=&nbsp;1.00 with
+    mean canopy 1.2 % and impervious surface 52 %, exemplifying the desert-city pattern
+    of severe canopy deficit alongside near-saturated impervious cover.
   </p>
 
   <figure id="f6">
@@ -955,12 +952,17 @@
   </figure>
 
   <p>
-    These recommendations align with the published Phoenix Heat Action Plan
-    (Keith et&nbsp;al., 2021), which prioritises the same broad area and intervention mix;
-    the present analysis adds tract-level specificity and a driver-disaggregated targeting
-    logic the action plan does not formalise. The Phoenix Trees Equity Initiative
-    (city-managed) is the natural delivery agency for canopy-expansion sites; LIHEAP and
-    Maricopa County Public Health are the appropriate channels for energy-burden and
+    Targeted cool-roof deployment to V-led tracts is empirically supported:
+    Broadbent et&nbsp;al. (2021) show that prioritising cool-roof installation in Maricopa
+    neighbourhoods of highest population heat sensitivity is
+    <strong>3–5× more effective</strong> than uniform deployment. The Nature Conservancy's
+    economic assessment estimates a <strong>$5.25 return per $1</strong> invested in
+    cool-roof retrofitting across the Phoenix Metro Area, with $280&nbsp;M annual savings
+    by 2030 if one-third of roofs are converted (TNC, 2021). These align with the Phoenix
+    Heat Action Plan (Keith et&nbsp;al., 2021); the present analysis adds tract-level
+    specificity and driver-disaggregated targeting the action plan does not formalise.
+    The Phoenix Trees Equity Initiative is the delivery agency for canopy expansion;
+    LIHEAP and Maricopa County Public Health are the channels for energy-burden and
     AC-installation interventions in V-led tracts.
   </p>
 
@@ -974,18 +976,16 @@
 
   <p>
     This assessment demonstrates that nocturnal heat risk in Phoenix concentrates where
-    social vulnerability — older housing stock, poverty, outdoor-worker occupation, and
-    elderly population — intersects with established thermal-storage hotspots, rather than
-    where any single component peaks alone. The methodological contributions are
-    <abbr>pwd</abbr>-based exposure, the principled exclusion of the incommensurable
-    <abbr>dnb</abbr> proxy from H<sub>idx</sub> (kept instead as a contextual layer), and
-    z-score dominant-driver classification within an <abbr>ipcc&nbsp;ar6</abbr> framework.
-    <abbr>lst</abbr>↔T<sub>air</sub> divergence, <abbr>acs</abbr> sampling margins and
-    unmodelled waste-heat spillover constrain absolute magnitudes but not the relative
-    tract ordering. The driver-prescriptive intervention logic supports the Phoenix Office
-    of Heat Response &amp; Mitigation in targeting weatherisation, AC-installation and
-    tree-canopy investment to the highest-risk tracts where vulnerability is the dominant
-    driver.
+    social vulnerability — older housing, poverty, outdoor-worker occupation, elderly
+    population — intersects with thermal-storage hotspots, rather than where any single
+    component peaks alone. The methodological contributions are <abbr>pwd</abbr>-based
+    exposure, the principled exclusion of incommensurable <abbr>dnb</abbr> radiance from
+    H<sub>idx</sub>, and z-score dominant-driver classification within an
+    <abbr>ipcc&nbsp;ar6</abbr> framework. <abbr>lst</abbr>↔T<sub>air</sub> divergence,
+    <abbr>acs</abbr> sampling margins and unmodelled waste-heat spillover constrain
+    absolute magnitudes but not the relative tract ordering. The driver-prescriptive logic
+    supports the Phoenix Office of Heat Response &amp; Mitigation in targeting
+    weatherisation, AC-installation and tree-canopy investment to high-risk V-led tracts.
   </p>
 
 </section>
@@ -1018,6 +1018,7 @@
     <li>Anselin, L. (1995) Local indicators of spatial association — LISA. <cite>Geographical Analysis</cite>, 27(2), 93–115.</li>
     <li>Arnfield, A.&nbsp;J. (2003) Two decades of urban climate research: a review of turbulence, exchanges of energy and water, and the urban heat island. <cite>International Journal of Climatology</cite>, 23(1), 1–26.</li>
     <li>Boterman, W.&nbsp;R. (2021) Population density and SARS-CoV-2 pandemic: comparing the geography of different waves in the Netherlands. <cite>Urban Studies</cite>.</li>
+    <li>Broadbent, A.&nbsp;M., Krayenhoff, E.&nbsp;S. and Georgescu, M. (2021) The motley drivers of heat and cold exposure in 21st century U.S. cities. <cite>Proceedings of the National Academy of Sciences</cite>, 117(35), 21108–21117.</li>
     <li>Clark, C. (1951) Urban population densities. <cite>Journal of the Royal Statistical Society A</cite>, 114(4), 490–496.</li>
     <li>Cutter, S.&nbsp;L., Boruff, B.&nbsp;J. and Shirley, W.&nbsp;L. (2003) Social vulnerability to environmental hazards. <cite>Social Science Quarterly</cite>, 84(2), 242–261.</li>
     <li>Harlan, S.&nbsp;L., Brazel, A.&nbsp;J., Prashad, L., Stefanov, W.&nbsp;L. and Larsen, L. (2006) Neighborhood microclimates and vulnerability to heat stress. <cite>Social Science &amp; Medicine</cite>, 63(11), 2847–2863.</li>
@@ -1041,6 +1042,7 @@
     <li>Stevens, F.&nbsp;R., Gaughan, A.&nbsp;E., Linard, C. and Tatem, A.&nbsp;J. (2015) Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. <cite>PLOS ONE</cite>, 10(2), e0107042.</li>
     <li>Tate, E. (2012) Social vulnerability indices: a comparative assessment using uncertainty and sensitivity analysis. <cite>Natural Hazards</cite>, 63, 325–347.</li>
     <li>Tatem, A.&nbsp;J. (2017) WorldPop, open data for spatial demography. <cite>Scientific Data</cite>, 4, 170004.</li>
+    <li>The Nature Conservancy (2021) <cite>Economic Assessment of Heat in the Phoenix Metro Area.</cite> deBoer, A., Schwimmer, E., McGregor, A. <em>et&nbsp;al.</em> Phoenix, AZ.</li>
     <li>Tuholske, C. <em>et&nbsp;al.</em> (2021) Global urban population exposure to extreme heat. <cite>PNAS</cite>, 118(41), e2024792118.</li>
     <li>Venter, Z.&nbsp;S., Chakraborty, T. and Lee, X. (2021) Crowdsourced air temperatures contrast satellite measures of the urban heat island. <cite>Science Advances</cite>, 7, eabb9569.</li>
     <li>Zachariah, M. <em>et&nbsp;al.</em> (2023) Extreme heat in North America, Europe and China in July 2023 made much more likely by climate change. World Weather Attribution Initiative.</li>
