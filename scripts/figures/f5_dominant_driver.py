@@ -16,7 +16,7 @@ tracts = load_tracts()
 DRIVER_COLORS = {
     "H": "#fc8d62",      # warm orange — heat
     "E": "#66c2a5",      # teal       — exposure
-    "V": "#8da0cb",      # blue-grey  — vulnerability
+    "V": "#958dcb",      # blue-grey  — vulnerability
     "mixed": "#cccccc",  # neutral grey
     "none": "#ffffff",
 }

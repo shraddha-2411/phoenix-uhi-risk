@@ -4,3 +4,7 @@ data/raw/nlcd_tree_canopy_2021_phoenix.tif
 data/raw/nlcd_impervious_2021_phoenix.tif
 *.gpkg-shm
 *.gpkg-wal
+.DS_Store
+__pycache__/
+*.pyc
+.claude/
