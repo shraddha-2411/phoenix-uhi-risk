@@ -8,3 +8,13 @@ data/raw/nlcd_impervious_2021_phoenix.tif
 __pycache__/
 *.pyc
 .claude/
+keys.txt
+
+# LaTeX build artefacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+*.synctex.gz
