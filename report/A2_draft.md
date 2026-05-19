@@ -1,8 +1,8 @@
-# Spatial Risk Assessment of Nocturnal Heat Risk in Phoenix, Arizona: Integrating Hazard, Exposure and Vulnerability at Census-Tract Resolution
+# Nocturnal Thermal Inequality in Phoenix, Arizona: A Spatial Risk Assessment of Hazard, Exposure, and Vulnerability
 
 **Course code:** GEOG70812
 **Student ID:** 14339293
-**Word count:** 1,998 (excluding figure captions, numbers in tables, references, and data acknowledgements per assignment guidelines)
+**Word count:** 1,997 (excluding figure captions, numbers in tables, references, and data acknowledgements per assignment guidelines)
 
 ---
 
@@ -12,7 +12,7 @@ Urban heat is a dominant environmental hazard in arid cities, where built surfac
 
 This assessment builds on Assignment 1 (14339293, 2026), which characterised Phoenix's nocturnal thermal-battery effect using MODIS land-surface temperature; the present work extends that single hazard layer into a full hazard–exposure–vulnerability risk assessment. Risk is interpreted in the IPCC AR6 sense (Reisinger et al., 2020) as the joint occurrence of a hazard, an exposed population, and structural conditions reducing that population's capacity to cope. The population of concern is heat-vulnerable subgroups — older residents, low-income households, and outdoor workers — for whom sustained nocturnal heat carries the highest mortality burden in U.S. desert cities (Reid et al., 2009; Hondula et al., 2014; Harlan et al., 2013).
 
-The research question is: *where in Phoenix do nocturnal hazard, population exposure, and social vulnerability coincide most strongly, and which spatially-targeted interventions are appropriate to the dominant driver of risk in each location?*
+The research question is: _where in Phoenix do nocturnal hazard, population exposure, and social vulnerability coincide most strongly, and which spatially-targeted interventions are appropriate to the dominant driver of risk in each location?_
 
 ## 2. Methodology
 
@@ -26,30 +26,30 @@ VIIRS Black Marble VNP46A2 night-light radiance was acquired to operationalise a
 
 ### 2.3 Exposure
 
-Exposure is operationalised as population-weighted density (PWD) per tract, computed from WorldPop USA 2020 100 m constrained (Stevens et al., 2015; Tatem, 2017). For each tract `t`, `PWD_t = Σ(pop_p × density_p) / Σ pop_p` over 100 m sub-tract pixels. PWD measures the density experienced by the average resident rather than the average density over the tract, avoiding the desert-dilution bias common to plain-density measures in arid cities (Ottensmann, 2018; Boterman, 2021), following Tuholske et al. (2021). Median PWD is 4,713 residents km⁻² (IQR 3,464–6,294). Because urban density is approximately log-normal (Clark, 1951; Ottensmann, 2018), a log transform is applied before min-max normalisation; without it, a single 206,000 residents km⁻² outlier compresses every other tract's `E_idx` into [0, 0.05] and makes `H × E × V` artefactually H-dominated. Tract-summed WorldPop totals validate against ACS B01003 at median ratio 1.14 (IQR 1.02–1.26), within the expected range for a sub-tract dasymetric model calibrated to national totals.
+Exposure is operationalised as population-weighted density (PWD) per tract, computed from WorldPop USA 2020 100 m constrained (Stevens et al., 2015; Tatem, 2017). For each tract `t`, `PWD_t = Σ(pop_p × density_p) / Σ pop_p` over 100 m sub-tract pixels. PWD measures the density experienced by the average resident rather than the average density over the tract, avoiding the desert-dilution bias common to plain-density measures in arid cities (Ottensmann, 2018; Boterman, 2021), following Tuholske et al. (2021). Median PWD is 4,713 residents km⁻² (IQR 3,464–6,294). Because urban density is approximately log-normal (Clark, 1951; Ottensmann, 2018), a log transform is applied before normalisation; without it, a single 206,000 residents km⁻² outlier compresses every other tract's `E_idx` into [0, 0.05] and makes `H × E × V` artefactually H-dominated. Tract-summed WorldPop totals validate against ACS B01003 (median ratio 1.14, IQR 1.02–1.26).
 
 ### 2.4 Vulnerability
 
 Vulnerability is constructed from four ACS 2018–2022 5-year tract indicators retrieved via the Census API:
 
-| # | Indicator | ACS variable(s) | Mechanism |
-|---|---|---|---|
-| V1 | % residents ≥ 65 | B01001 (sex by age) | Reduced thermoregulation; principal night-mortality cohort (Reid et al., 2009) |
-| V2 | % below 100 % poverty | B17001 | Energy burden / cooling affordability (Cutter et al., 2003) |
-| V3 | % housing built pre-1980 | B25034 | Adaptive-capacity gap; AC penetration in pre-1980 stock lags by ~15–20 % in U.S. desert cities (Hayden et al., 2017) |
-| V4 | % outdoor-worker occupation | C24050_057E + C24050_071E | Daytime exposure carryover into night recovery deficit (Roelofs and Wegman, 2014; Park et al., 2021) |
+| #   | Indicator                   | ACS variable(s)           | Mechanism                                                                                                            |
+| --- | --------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| V1  | % residents ≥ 65            | B01001 (sex by age)       | Reduced thermoregulation; principal night-mortality cohort (Reid et al., 2009)                                       |
+| V2  | % below 100 % poverty       | B17001                    | Energy burden / cooling affordability (Cutter et al., 2003)                                                          |
+| V3  | % housing built pre-1980    | B25034                    | Adaptive-capacity gap; AC penetration in pre-1980 stock lags by ~15–20 % in U.S. desert cities (Hayden et al., 2017) |
+| V4  | % outdoor-worker occupation | C24050_057E + C24050_071E | Daytime exposure carryover into night recovery deficit (Roelofs and Wegman, 2014; Park et al., 2021)                 |
 
-Direct tract-level air-conditioning data were not available — ACS S2504 publishes AC variables at metropolitan, not tract, level — so V3 uses the validated pre-1980 housing proxy. Each indicator was min-max normalised; the composite `V_idx = mean(V1_norm, V2_norm, V3_norm, V4_norm)`. In Phoenix tracts, V_idx ranges from 0.04 to 0.64 with a median of 0.31. Per-component checks are reported in § 4.
+Direct tract-level air-conditioning data were not available — ACS S2504 publishes AC variables at metropolitan, not tract, level — so V3 uses the validated pre-1980 housing proxy. The composite is `V_idx = mean(V1_norm, V2_norm, V3_norm, V4_norm)`; in Phoenix tracts V_idx ranges 0.04–0.64 (median 0.31).
 
 ### 2.5 Integration, classification, uncertainty
 
-Risk was computed multiplicatively as `Risk_t = H_idx × E_idx × V_idx`, then min-max rescaled to [0, 1] for cartographic comparability. Tracts were assigned to risk quintiles. A categorical dominant-driver classification was added: each component was z-scored against the city distribution, and a tract is tagged H-, E-, or V-led if any component exceeds 0.5 σ above the city mean — otherwise *mixed*. This z-score formulation answers "which dimension makes this tract stand out relative to its peers" rather than "which raw value is largest", which is the analytically informative question once components are normalised on different scales.
+Zonal statistics, dasymetric exposure, standardisation and integration were performed in ArcGIS Pro 3.x — chiefly _Zonal Statistics as Table_, _Standardize Field_, _Calculate Composite Index_ and _Calculate Field_. All raw indicators were min-max normalised to [0, 1] before aggregation, preserving the zero-floor required by the multiplicative model. `Risk_t = H_idx × E_idx × V_idx` was rescaled to [0, 1] for cartographic comparability and tracts assigned to risk quintiles. A categorical dominant-driver classification was added: each component was z-scored against the city distribution, and a tract is tagged H-, E-, or V-led if any component exceeds 0.5 σ above the city mean — otherwise _mixed_. The z-score formulation answers "which dimension makes this tract stand out relative to its peers" rather than "which raw value is largest" — the informative question once components share a common scale.
 
-Uncertainty layers retained for the analysis are: per-tract MODIS coverage fraction (5 of 387 tracts flagged below 30 %; median coverage 0.88); ACS sampling-margin flags where margin-of-error exceeds 30 % of estimate (Spielman and Singleton, 2015); and a sensitivity check comparing the with-holes hazard raster against a gap-filled alternative (26 of 387 tracts cross a quintile boundary). Two further sensitivity tests are reported in § 4: equal-weight versus PCA-derived V weights, and multiplicative versus additive aggregation.
+Uncertainty layers retained are: per-tract MODIS coverage fraction (5 of 387 tracts flagged below 30 %; median 0.88); ACS sampling-margin flags where margin-of-error exceeds 30 % of estimate (Spielman and Singleton, 2015); and a with-holes vs gap-filled hazard sensitivity (26/387 tracts cross a quintile). Two further sensitivity tests are reported in § 4: equal-weight versus PCA-derived V weights (PCA via _Calculate Composite Index_), and multiplicative versus additive aggregation.
 
 ## 3. Results
 
-The composite risk index ranges from 0 to 1 across the 387 Phoenix tracts (Figure 4), with a strong concentration of high-risk tracts in central and south Phoenix and lower values along the affluent northern and eastern fringes. The dominant-driver classification (Figure 5) decomposes the city into 158 *mixed*-led tracts, 103 *V-led*, 70 *H-led*, and 56 *E-led*. Within the highest-risk quintile (78 tracts), the composition shifts substantially: V-led tracts dominate (n = 48), followed by H-led (n = 20) and E-led (n = 10), revealing that **vulnerability is the discriminating factor among Phoenix's most-at-risk neighbourhoods rather than hazard intensity per se**. The mean component values for the top-quintile tracts are H_idx 0.68, E_idx 0.67, and V_idx 0.45 — approximately three times the V_idx of the bottom risk quintile (V_idx 0.16), confirming that the risk gradient across Phoenix tracts is driven principally by the vulnerability composite once hazard and exposure exceed minimum thresholds.
+The composite risk index ranges from 0 to 1 across the 387 Phoenix tracts (Figure 4), with a strong concentration of high-risk tracts in central and south Phoenix and lower values along the affluent northern and eastern fringes. The dominant-driver classification (Figure 5) decomposes the city into 158 _mixed_-led tracts, 103 _V-led_, 70 _H-led_, and 56 _E-led_. Within the highest-risk quintile (78 tracts), the composition shifts substantially: V-led tracts dominate (n = 48), followed by H-led (n = 20) and E-led (n = 10), revealing that **vulnerability is the discriminating factor among Phoenix's most-at-risk neighbourhoods rather than hazard intensity per se**. The mean component values for the top-quintile tracts are H_idx 0.68, E_idx 0.67, and V_idx 0.45 — approximately three times the V_idx of the bottom risk quintile (V_idx 0.16), confirming that the risk gradient across Phoenix tracts is driven principally by the vulnerability composite once hazard and exposure exceed minimum thresholds.
 
 Figure 2 shows the hazard input (panel a — MODIS night LST) alongside the contextual DNB layer (panel b). Mean LST peaks in the contiguous urbanised core, consistent with the thermal-battery interpretation advanced in Assignment 1 but now spatially explicit at tract resolution. DNB peaks more sharply over commercial corridors, freeway interchanges and the airport — a non-residential spatial signature that motivated its exclusion from H_idx (§2.2). Where DNB-bright cells abut residential tracts, waste-heat spillover into the residential receptor is plausible but not modelled here; this is acknowledged as a limitation in §4.
 
@@ -71,12 +71,12 @@ The structural pathway through which racial and ethnic identity operates in Phoe
 
 Driver-prescriptive interventions follow directly from the dominant-driver classification (Figure 5). Each class admits a different appropriate intervention class:
 
-| Dominant driver | Primary intervention | Lead actor |
-|---|---|---|
-| H-led | Cool-roof retrofit; high-albedo paving | Phoenix Office of Heat Response & Mitigation |
-| E-led | Heat-warning outreach + overnight cooling-resource expansion | City + Maricopa Association of Governments |
-| V-led | Weatherisation + AC-installation grants for pre-1980 housing | Maricopa County Public Health + LIHEAP |
-| Mixed | Integrated heat-action zone planning combining the above | Phoenix Office of Heat Response (lead) |
+| Dominant driver | Primary intervention                                         | Lead actor                                   |
+| --------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| H-led           | Cool-roof retrofit; high-albedo paving                       | Phoenix Office of Heat Response & Mitigation |
+| E-led           | Heat-warning outreach + overnight cooling-resource expansion | City + Maricopa Association of Governments   |
+| V-led           | Weatherisation + AC-installation grants for pre-1980 housing | Maricopa County Public Health + LIHEAP       |
+| Mixed           | Integrated heat-action zone planning combining the above     | Phoenix Office of Heat Response (lead)       |
 
 Within the top risk quintile, V-led tracts (n = 48) are the largest priority class, with weatherisation and AC-installation grants for older housing the highest-leverage intervention. Cool-roof retrofitting (Akbari et al., 2009; Middel et al., 2015) directly extends Assignment 1's thermal-battery argument: reducing daytime storage cuts nocturnal discharge driving H_idx. Tree-canopy expansion (Lai et al., 2019; Konarska et al., 2016) addresses the same mechanism through sky-view-factor cooling. The two intervention surfaces (Figure 6) identify 46 priority tracts (top-quintile Risk × top-decile of either surface), of which **28 fall in both top deciles** — combined-intervention targets. The highest-priority tract (GEOID 04013114900) carries Risk = 1.00 with mean canopy 1.2 % and impervious surface 52 %, exemplifying the desert-city pattern of severe canopy deficit alongside near-saturated impervious cover.
 
@@ -88,8 +88,7 @@ This assessment demonstrates that nocturnal heat risk in Phoenix concentrates wh
 
 ---
 
-*Data acknowledgements: see `report/data_acknowledgements.md`.*
-*References: see `report/references.bib`.*
+_Data acknowledgements: see `report/data_acknowledgements.md`._
+_References: see `report/references.bib`._
 
 ---
-
