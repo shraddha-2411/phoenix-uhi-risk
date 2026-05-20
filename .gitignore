@@ -2,6 +2,21 @@
 data/raw/worldpop_usa_2020_constrained.tif
 data/raw/nlcd_tree_canopy_2021_phoenix.tif
 data/raw/nlcd_impervious_2021_phoenix.tif
+data/raw/worldpop/
+data/raw/census_blocks/
+output/blocks_housing_units/
+output/A2.md.bak
+*.bak
+
+# Working notes / agent artefacts (kept local)
+docs/superpowers/
+blueprint.md
+going\ beyond.md
+
+# Course materials (not redistributable)
+GEOG70812 Assignment 2 Assessment Guidelines 2025-6 Final.pdf
+GEOG70812\ assignment\ 1/
+UHITS/
 *.gpkg-shm
 *.gpkg-wal
 .DS_Store
