@@ -1,0 +1,744 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Nocturnal Thermal Inequality in Phoenix, Arizona: A Spatial Risk Assessment of Hazard, Exposure, and Vulnerability</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="366b5a05-ae8a-80ad-8d83-f3df6dfbe05f" class="page sans"><header><img class="page-cover-image" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/WhatsApp_Image_2026-04-01_at_7.27.15_PM.jpeg" style="object-position:center 50%"/><h1 class="page-title" dir="auto">Nocturnal Thermal Inequality in Phoenix, Arizona: A Spatial Risk Assessment of Hazard, Exposure, and Vulnerability</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8098-abe7-f92714ce00c2" class=""><strong>Course code:</strong> GEOG70812                            <strong>Student ID:</strong> 14339293                                <strong>Word count:</strong> 2189 </p></div><div style="display:contents" dir="auto"><hr id="366b5a05-ae8a-80a1-9e3b-ebbe686734ad"/></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-8036-8dbc-de28a08cf543" class="">1. Introduction </h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80cb-9f4d-f521f77d27e2" class="">Urban heat is a dominant environmental hazard in cities, where built surfaces with high thermal admittance store solar energy by day and re-radiate it after sunset (Oke, 1982; Arnfield, 2003). The result is a sustained nocturnal warm anomaly that prevents physiological recovery and amplifies heat-related mortality (Harlan et al., 2006). In Phoenix, Arizona, this effect is particularly acute: surrounded by desert that cools rapidly after sunset, the urbanised core retains heat through the night, resulting in a nocturnal urban heat island in which the city remains significantly warmer than its rural desert periphery (Figure 1). The epidemiological consensus is that heat mortality is driven by failure of overnight physiological recovery rather than daytime peak temperature alone (Anderson and Bell, 2009; Hondula et al., 2015a; Harlan et al., 2013): when minimum nightly temperatures stay elevated, cardiovascular and respiratory systems cannot complete the cooling-and-rehydration cycle that the human body relies on to tolerate the next day&#x27;s heat. <mark class="highlight-default_background">This is the analytical justification for the methodological choices that follow, in particular for using MODIS </mark><em><mark class="highlight-default_background">night-time</mark></em><mark class="highlight-default_background"> LST, rather than daytime LST, as the mortality-relevant hazard input.</mark></p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80fe-9f66-ec178e5071b2" class="">Risk is interpreted in the IPCC AR6 sense (Reisinger et al., 2020) as the joint occurrence of hazard, exposure, vulnerability and societal responses. This report operationalises the first three as a composite spatial index and treats responses (§5) as driver-prescriptive recommendations rather than a fourth multiplicative term, so that responses remain analytically separable from the risk surface they modify. Resilience defined as a community&#x27;s capacity to cope with, adapt to, and recover from thermal stress, is inversely operationalised here. Each indicator measures a deficit of adaptive capacity (cooling affordability, housing-stock adequacy, occupational shielding, demographic robustness), so a low Vulnerability Index is read as higher community resilience to the nocturnal hazard.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-800e-9085-ca4e6a9c7e71" class="">The population of concern is heat-vulnerable subgroups: older residents, low-income households, residents of older housing stock, and outdoor workers (Reid et al., 2009; Hondula et al., 2015a; Harlan et al., 2013). The research question is: <em>where in Phoenix do nocturnal hazard, population exposure, and social vulnerability coincide most strongly, and which spatially-targeted interventions are appropriate to the dominant driver of risk in each location?</em></p></div><div style="display:contents" dir="ltr"><figure id="367b5a05-ae8a-8086-a344-f92a2e045cc5" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/AOI.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/AOI.png"/></a><figcaption><strong>Figure 1.</strong> City of Phoenix study area, with 387 census tracts (TIGER/Line 2025) clipped to the city boundary as the analytical units. Insets locate Arizona within the U.S. and Phoenix within Arizona. Projection: NAD83 / UTM 12N.</figcaption></figure></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-807e-aa1f-d37d89b1b22c" class="">2. Methodology</h2></div><div style="display:contents" dir="auto"><h3 id="366b5a05-ae8a-8038-8642-f30c95e984e9" class="">2.1 Spatial framework, study area and tract justification</h3></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8099-9125-d4fd058b1938" class="">The case study is the City of Phoenix, Arizona - the largest U.S. city in a desert (BWh) climate. The analytical unit is the 2025 TIGER/Line census tract; 387 tracts intersect the city polygon. Tracts were chosen on three grounds: </p></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-8072-a6fd-f79d522dc26b" class="numbered-list" start="1"><li>ACS vulnerability indicators (§2.4) are most reliable at tract level; finer geographies would substantially increase sampling uncertainty or require dasymetric redistribution of ACS variables that propagates ACS sampling error (Spielman and Singleton, 2015);  </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-8057-af13-ceeb6509b586" class="numbered-list" start="2"><li>tract size scales inversely with population density (~0.6–60 km²), partially mitigating MAUP relative to fixed grids; </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-80bf-8b02-c2ead47674f8" class="numbered-list" start="3"><li>tract boundaries align with the administrative delivery units of the agencies named in §5, making the unit operationally actionable. </li></ol></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8066-b2f1-c2d4222f0590" class=""> All spatial processing used NAD83 / UTM Zone 12N (EPSG:26912).</p></div><div style="display:contents" dir="auto"><h3 id="366b5a05-ae8a-802f-8a6b-f1bf9d0c7d8a" class="">2.2 Hazard</h3></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80d7-a9ef-fefbbbd10a83" class="">The hazard layer is MODIS Aqua MYD11A2 v061 night-time LST, averaged 1 May – 30 September 2023 in Google Earth Engine. Summer 2023 was Phoenix&#x27;s hottest on record (Zachariah et al., 2023); the window matches the U.S. Southwest heat-health surveillance period (Anderson and Bell, 2009). Tract-mean LST spans 20.9–26.3 °C (Figure 2a). The nocturnal anomaly is sustained by three built-form mechanisms: <strong>urban canyon geometry</strong> trapping outgoing longwave radiation, <strong>reduced sky view factors</strong> limiting radiative cooling, and <strong>anthropogenic waste heat</strong> from AC condensers and vehicles.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80e2-88a0-c6e0d0d8d63a" class="">VIIRS Black Marble VNP46A2 night-light radiance (DNB) was acquired (Levin et al., 2020) but <strong>excluded from H_idx on principled grounds</strong>: DNB peaks over the airport, downtown and freeway interchanges — non-residential locations where the receptor is absent (Sailor, 2011)  H_idx is therefore the min-max-normalised LST mean; DNB is retained as contextual Figure 2b and a §4 caveat. </p></div><div style="display:contents" dir="auto"><h3 id="366b5a05-ae8a-8000-ba79-e8f1e1cc40c9" class="">2.3 Exposure</h3></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-800f-bc11-c8d4e0ba573a" class="">Exposure is <strong>population-weighted density (PWD)</strong>, computed from WorldPop USA 2020 100 m constrained (Stevens et al., 2015; Tatem, 2017): </p></div><div style="display:contents" dir="ltr"><figure id="367b5a05-ae8a-80e4-a6ef-f901367039c4" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image.png"><img style="width:254px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-80ad-9ae3-c739809c6966" class="">PWD measures the density experienced by the average resident, avoiding the desert-dilution bias of plain-density measures in arid cities (Ottensmann, 2018; Tuholske et al., 2021). Median PWD is 4,713 residents km⁻². Because urban density is approximately log-normal (Clark, 1951), a log transform was applied before normalisation to prevent a single extreme outlier (206,000 residents km⁻²) from compressing all other tracts into near-zero values. WorldPop totals validate against ACS B01003 (median ratio 1.14).</p></div><div style="display:contents" dir="auto"><h3 id="366b5a05-ae8a-8045-bbd7-c83ea284bb1e" class="">2.4 Vulnerability</h3></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-800c-aeb5-d169604b7c78" class="">Vulnerability uses four ACS 2018–2022 5-year tract indicators retrieved via the Census, each capturing a distinct dimension of reduced adaptive capacity:</p></div><div style="display:contents" dir="ltr"><table id="366b5a05-ae8a-804f-ae6c-f1ad228ffde5" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-804f-903d-f77d0e5ffddf"><th id="tT\_" class="simple-table-header-color simple-table-header">ID</th><th id="BZTx" class="simple-table-header-color simple-table-header">Indicator</th><th id="WS^E" class="simple-table-header-color simple-table-header">ACS variable(s)</th><th id="`y`}" class="simple-table-header-color simple-table-header">Mechanism</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-80b8-86e0-f91de5279474"><td id="tT\_" class="">V1</td><td id="BZTx" class="">% residents ≥ 65</td><td id="WS^E" class="">B01001</td><td id="`y`}" class="">Reduced thermoregulation (Reid et al., 2009)</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-8023-8f7b-eb0c31fa3a7d"><td id="tT\_" class="">V2</td><td id="BZTx" class="">% below 100% poverty</td><td id="WS^E" class="">B17001</td><td id="`y`}" class="">Cooling affordability / energy burden (Cutter et al., 2003)</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-8030-999a-cf3c829e90e7"><td id="tT\_" class="">V3</td><td id="BZTx" class="">% housing built pre-1980</td><td id="WS^E" class="">B25034</td><td id="`y`}" class="">AC-penetration gap in older stock (Hayden et al., 2017)</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-80df-8352-fbb36535a09f"><td id="tT\_" class="">V4</td><td id="BZTx" class="">% outdoor-worker occupation</td><td id="WS^E" class="">C24050_057E + C24050_071E</td><td id="`y`}" class="">Daytime-exposure carryover (Roelofs and Wegman, 2014; Park et al., 2021)</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-808c-8f6a-d5678008856b" class="">V3 uses the validated pre-1980 housing proxy because tract-level ACS air-conditioning data are unavailable. Ethnicity is not treated as an intrinsic vulnerability trait; instead, V4 captures the structural labour pathway through which Hispanic/Latino populations experience elevated heat risk in Maricopa County. The composite vulnerability index was calculated as:</p></div><div style="display:contents" dir="ltr"><figure id="367b5a05-ae8a-8078-b4a4-de7bcd11ca7a" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image%201.png"><img style="width:470.84722900390625px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8065-9b61-dfc5133ed0db" class="">with values ranging 0.04–0.64 (median 0.31). Equal weighting was retained because PCA-derived weights produced similar rankings, supporting Tate’s (2012) argument that weighting choice is itself a sensitivity condition.</p></div><div style="display:contents" dir="auto"><h3 id="366b5a05-ae8a-804d-b4dd-e74b1b0b6d44" class="">2.5 Integration and classification</h3></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80ad-aee5-c3192984d8f0" class="">Integration used ArcGIS Pro 3.x (<em>Zonal Statistics as Table</em>, <em>Standardize Field</em>, <em>Calculate Composite Index</em>). Indicators were min-max normalised to [0, 1] preserving the multiplicative zero-floor. Composite risk was calculated as:</p></div><div style="display:contents" dir="ltr"><figure id="367b5a05-ae8a-80e2-941d-eff7580a55c1" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image%202.png"><img style="width:275.9861145019531px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/image%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8043-83bc-da7e7c27c13b" class="">and rescaled to quintiles for cartographic comparison. The multiplicative structure operationalises risk as the intersection of hazard, exposure, and vulnerability i.e. a tract with zero exposed population carries no risk irrespective of hazard intensity.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80b2-bc09-d80ad377265a" class="">A <strong>dominant-driver classification</strong> supports driver-prescriptive recommendations: each component is z-scored and a tract tagged H, E, or V-led if any z exceeds 0.5 σ (otherwise <em>mixed</em>). Spatial clustering was evaluated using the Getis-Ord Gi* statistic (4 km fixed-distance band; Anselin, 1995) at 90/95/99% confidence, allowing statistically significant hotspot and coldspot clusters to be distinguished from random spatial variation.</p></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-8089-8f72-e0ce5e36af0d" class="">3. Results </h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80d3-b2c4-f0d15843db66" class="">Mean LST (Figure 2a) peaks in the contiguous urbanised core; the contextual DNB layer (Figure 2b) peaks more sharply over commercial corridors, freeway interchanges and the airport i.e. the non-residential signature motivating its §2.2 exclusion. </p></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80a2-8a09-d23823923b49" class="column-list"><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-800f-b2d8-d1f0aba0d4f8" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-80b2-8f2f-de4781c36ebc" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/LST.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/LST.png"/></a><figcaption><strong>Figure 2a.</strong> Tract-mean nocturnal land-surface temperature (°C), 1 May – 30 Sep 2023, from MODIS Aqua MYD11A2 v061 (1 km), aggregated by zonal mean. Black = MODIS coverage &lt;30% (n=5 tracts; flagged in confidence layer).</figcaption></figure></div></div></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80a0-9b3f-fa2c725db3cb" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-8018-a8c6-d489dd06f69e" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DNB.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DNB.png"/></a><figcaption><strong>Figure 2b.</strong> Tract-mean VIIRS Black Marble VNP46A2 night-light radiance (nW cm⁻² sr⁻¹), same period; shown for context.</figcaption></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-80b3-8942-d0a4c700f77a" class="">Exposure (Figure 3a) is concentrated in central Phoenix and older inner-ring tracts; the vulnerability composite (Figure 3b) is geographically distinct, peaking in south Phoenix, parts of west Phoenix (Maryvale, Estrella) and a band of older inner-city tracts where pre-1980 housing, poverty and outdoor-worker occupation share a common spatial footprint.</p></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80bc-8959-d82c759ed4f5" class="column-list"><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80b6-be57-c76927dbbb06" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-8031-8431-d946363ee96b" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/PWD.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/PWD.png"/></a><figcaption><strong>Figure 3a.</strong> Population-weighted density (residents km⁻²) per tract, computed from WorldPop USA 2020 100 m constrained, classified into quintiles.</figcaption></figure></div></div></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-803d-a09b-c43beb206dcc" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-8001-9f59-c32bab6daaaf" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Vulnerability.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Vulnerability.png"/></a><figcaption><strong>Figure 3b.</strong> Vulnerability composite V_idx (equal-weighted mean of four ACS 2018–2022 indicators: ≥65, poverty, pre-1980 housing, outdoor-worker share), classified into quintiles. </figcaption></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8000-b55d-ce1919fed23d" class="">The composite risk index ranges from 0 to 1 across the 387 Phoenix tracts (Figure 4), with a strong concentration of high-risk tracts in central and south Phoenix and lower values along the affluent northern and eastern fringes. </p></div><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-80c5-a365-df9115fc4515" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Risk.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Risk.png"/></a><figcaption><strong>Figure 4.</strong> Composite heat-risk quintiles, Risk = H_idx × E_idx × V_idx rescaled to [0,1].</figcaption></figure></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-80a9-9643-f2d085d66e9a" class="">The dominant-driver classification (Figure 5) identifies 158 mixed-led tracts, alongside 103 V-led, 70 H-led and 56 E-led tracts. Within the highest risk quintile, vulnerability emerges as the principal differentiating factor. Mean component values for the top-quintile tracts are H_idx 0.68, E_idx 0.67 and V_idx 0.45 — approximately three times the V_idx of lowest quintile (0.16), confirming that the risk gradient across Phoenix tracts is driven principally by the vulnerability composite once hazard and exposure exceed minimum thresholds.</p></div><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-80f4-a1b7-dc5b4b34806c" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DD.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DD.png"/></a><figcaption><strong>Figure 5.</strong> Dominant-driver classification: tracts tagged H-, E- or V-led where the corresponding z-score exceeds 0.5 σ above the city mean, otherwise <em>mixed</em>. City totals: Mixed 158, V-led 103, H-led 70, E-led 56.</figcaption></figure></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80c1-80c1-faa65cfae3ca" class="column-list"><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-809d-82f8-e003437d88da" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8013-8087-c7e753094817" class="">Figure 6 supports this analytical claim quantitatively: when tracts are ordered by composite risk, the H_idx and E_idx LOWESS curves rise gently and asymptote near the city mean by mid-rank, whereas the V_idx curve rises monotonically and continues rising into the top quintile. V_idx is the only component whose distribution is non-saturating across the risk gradient, which is the empirical signature of a discriminating variable in the multiplicative model.</p></div></div></div><div style="display:contents" dir="auto"><div id="367b5a05-ae8a-80d6-b292-dd477a305db6" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-803f-816c-e6052b503146" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DD_graph.jpeg"><img style="width:704px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/DD_graph.jpeg"/></a><figcaption><strong>Figure 6.</strong> Per-tract H_idx, E_idx and V_idx against tract rank by composite Risk (n=387). Lines are LOWESS smooths; shaded band marks the top risk quintile.</figcaption></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-804a-8881-f62caae8cbd1" class="">The single highest-risk tract is  in central-south Phoenix (V-led; LST 25.0 °C, Risk = 1.00). Of the ten highest-risk tracts, seven are H-led and three V-led, with no E-led tracts in the top decile. Exposure therefore operates primarily as a baseline amplifying condition rather than the dominant driver of the city’s most critical hotspots.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8004-9b56-cc8455660dd0" class="">Figure 7 reports the Getis-Ord Gi* risk analysis. A coherent <strong>99%-confidence hot spot</strong> emerges in south and south-central Phoenix (covering parts of South Mountain Village and the Estrella corridor), with a contiguous <strong>99%-confidence cold cluster</strong> in the affluent north (Deer Valley, North Mountain). The hot cluster is a statistically significant spatial association, not a visual artefact of the choropleth.  This strengthens confidence in the dominant-driver framework and provides a defensible spatial basis for geographically targeted intervention.</p></div><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-806b-ad70-f3764d3063be" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Hotspot.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Hotspot.png"/></a><figcaption><strong>Figure 7.</strong> Getis-Ord Gi* hot/cold spots of composite Risk at 90/95/99 % confidence (fixed-distance band, 4 km). A 99 %-confidence hot cluster spans south and south-central Phoenix; a 99 %-confidence cold cluster covers Deer Valley and North Mountain.</figcaption></figure></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-806e-8b85-c33a8af8d6ed" class="">4. Discussion </h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80fe-8ea6-d5a8cc920456" class="">The spatial pattern converges with prior Phoenix  heat-risk research along two independent analytical routes: Harlan et al. (2013) used a SoVI-style additive composite with air-temperature monitoring and Hondula et al. (2015a) employed a grid-cell mortality model; both identified south-central Phoenix as the focal area, with vulnerability driving the distribution rather than absolute temperature. Convergence across these analytical traditions strengthens spatial validity. Keith et al. (2021) further document that the Phoenix Office of Heat Response &amp; Mitigation has prioritised these sameneighbourhoods for cool-roof and canopy investment since 2021, providing institutional confirmation of the identified hotspots.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80e7-80f6-f50b70c5c12c" class="">Sensitivity testing supports the analytical choices. PWD vs plain ACS density gives a top-quintile Jaccard of 0.84 and Spearman ρ = 0.97 confirming PWD improves intra-tract resolution without shifting the ranking. PCA-derived vulnerability weights (PC1: 60.4% of variance) agree with equal weights at Jaccard 0.79, supporting equal weighting as a defensible default (Tate, 2012). Multiplicative vs additive aggregation gives ρ = 0.96.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-808d-8e28-c27a7783640d" class="">Certain limitations:</p></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-80ea-a596-cce8de719659" class="numbered-list" start="1"><li><strong>Hazard proxy - air vs surface temperature:</strong>  LST measures radiometric surface temperature rather than canopy-level air temperature (Wan, 2014). Consequently, tracts with similar LST may still experience different near-surface thermal conditions depending on local cooling processes and urban morphology.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-8021-9ee6-d4494d58c292" class="numbered-list" start="2"><li><strong>ACS uncertainty:</strong> 5-year estimates carry tract-level margins of error that propagate into the vulnerability index, particularly V4 (Spielman and Singleton, 2015). </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-800d-953c-cd76c430e18e" class="numbered-list" start="3"><li><strong>Unmodelled waste-heat:</strong> advective spillover from DNB-bright non-residential cells into residential tracts (Sailor, 2011) is unmodelled. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-80ef-8fa8-c6659975bb56" class="numbered-list" start="4"><li><strong>MAUP:</strong> results are not invariant to alternative zonations, though concordance with Hondula et al. (2015a)&#x27;s grid-cell work is reassuring. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-806d-931d-e98583d16711" class="numbered-list" start="5"><li><strong>Multiplicative-zero floor:</strong> Multiplicative model imposes a zero-floor structure: tracts with minimal exposure or vulnerability approach zero risk irrespective of hazard intensity. This is conceptually appropriate for socially experienced heat risk, but distinct from the absence of climatological hazard.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="367b5a05-ae8a-80da-8881-ce7a636ec062" class="numbered-list" start="6"><li><strong>Static V, single-year H:</strong> combines static ACS vulnerability data with a single anomalously hot summer (2023), limiting temporal generalisation.</li></ol></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80de-a3ed-d5144b0d9a60" class="">The structural pathway through which ethnicity operates in Phoenix heat risk is captured indirectly via V4. Hispanic/Latino residents are 48% of Arizona&#x27;s outdoor workforce despite being 32% of the population (Broadbent et al., 2021), and outdoor-worker occupation is the dominant heat-mortality pathway in Maricopa County (Harlan et al., 2013). This preserves the structural argument without treating ethnicity itself as an intrinsic vulnerability trait.</p></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-8021-ab4f-d19b8a37aa69" class="">5. Recommendations </h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8039-a0ed-fc0d581a41e8" class="">Driver-prescriptive interventions follow directly from the dominant-driver classification (Figure 5):</p></div><div style="display:contents" dir="ltr"><table id="366b5a05-ae8a-8012-9d15-d0f64d25426d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-8024-9acb-ffe229613885"><th id="SL=X" class="simple-table-header-color simple-table-header">Dominant driver</th><th id="MbXZ" class="simple-table-header-color simple-table-header">Primary intervention</th><th id=";D_E" class="simple-table-header-color simple-table-header">Lead actor</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-8089-8383-f4e2e25b98d2"><td id="SL=X" class="">H-led</td><td id="MbXZ" class="">Cool-roof retrofit; high-albedo paving</td><td id=";D_E" class="">Phoenix Office of Heat Response &amp; Mitigation</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-80ae-97a9-ecebdd901e1f"><td id="SL=X" class="">E-led</td><td id="MbXZ" class="">Heat-warning outreach + overnight cooling-resource expansion</td><td id=";D_E" class="">City + Maricopa Association of Governments</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-805d-ad82-dccc2e633be2"><td id="SL=X" class="">V-led</td><td id="MbXZ" class="">Weatherisation + AC-installation grants for pre-1980 housing</td><td id=";D_E" class="">Maricopa County Public Health + LIHEAP</td></tr></div><div style="display:contents" dir="ltr"><tr id="366b5a05-ae8a-8029-a4b4-cb669411ee04"><td id="SL=X" class="">Mixed</td><td id="MbXZ" class="">Integrated heat-action zone planning combining the above</td><td id=";D_E" class="">Phoenix Office of Heat Response &amp; Mitigation</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80a8-a16e-ecbed174f77b" class="">Within the top risk quintile, V-led tracts are the largest priority class, with weatherisation and AC installation grants the highest-leverage interventions. Cool-roof retrofitting (Akbari et al., 2009; Middel et al., 2015) reduces daytime heat absorption and subsequent nocturnal heat release from impervious urban surfaces. Tree-canopy expansion (Lai et al., 2019; Konarska et al., 2016) addresses the same mechanism through sky-view-factor recovery, shading and evapotranspirative cooling. </p></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8016-96c6-e885b2b0b838" class="">The intervention suitability surfaces (Figure 8) identify 46 priority tracts, of which 28 fall within the top decile of both cool-roof and canopy suitability, indicating areas where combined interventions are likely to produce the greatest cumulative cooling benefit.</p></div><div style="display:contents" dir="ltr"><figure id="366b5a05-ae8a-8086-82eb-c10b1d475455" class="image"><a href="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Recommendations.png"><img style="width:703.9861450195312px" src="Nocturnal%20Thermal%20Inequality%20in%20Phoenix,%20Arizona%20A/Recommendations.png"/></a><figcaption><strong>Figure 8.</strong> Intervention-suitability surfaces: cool-roof retrofit (left) and tree-canopy expansion (right), each ranked into deciles from a composite of impervious cover (or inverse canopy), nocturnal LST and composite Risk. NLCD 2021. 28 tracts fall in both top deciles (combined-target; §5).</figcaption></figure></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-809f-9310-d093942f4cf4" class="">The highest-priority tract has 1.2% canopy and 52% impervious surface exemplifying the severe canopy deficit and surface sealing characteristic of central and south Phoenix. Phoenix has one of the highest per-capita parking-lot footprints in the U.S.; surface parking, flat-roofed commercial slabs and asphalt arterials are the dominant heat-retaining surface class. Cool-pavement and cool-parking-lot programmes are therefore a primary mitigation strategy rather than a cosmetic intervention in these neighbourhoods.</p></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-80a3-b171-f1af753d19d1" class="">Cool-roofs and tree-canopy should be treated as complementary rather than substitutable interventions. Cool-roofs primarily reduce surface heat storage, whereas trees additionally moderate near-surface air temperatures through shading and evapotranspiration. Combining both therefore targets distinct components of the urban energy balance, justifying the 28 overlapping intervention tracts as priority zones for integrated adaptation planning.</p></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8089-a051-d36a2330ec10" class="">However, intervention suitability does not guarantee implementation feasibility. Tree-canopy expansion in Phoenix is constrained by long-term irrigation demand, maintenance costs and unequal water access, while cool-roof retrofitting depends on landlord uptake, housing tenure and capital availability in low-income neighbourhoods.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8048-bdfe-f7b9dc5b622f" class="">Broadbent et al. (2021) show targeted cool-roof deployment in high-sensitivity Maricopa neighbourhoods is 3–5× more effective per unit than uniform deployment. TNC (2021) estimates $5.25 return per $1 invested in Phoenix-Metro cool-roof retrofitting. Concentrating investment within the 99%-confidence Gi* hotspot cluster (Figure 7) therefore provides both a statistically defensible and economically efficient basis for intervention targeting. This adds tract-level specificity and driver-disaggregated targeting that the Phoenix Heat Action Plan (Keith et al., 2021) does not formalise.</p></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-8092-89f5-f3ce044f4559" class="">Without targeted implementation, adaptation measures risk reproducing existing spatial inequalities, with affluent neighbourhoods more capable of independently accessing cooling infrastructure and urban greening benefits.</p></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-80f0-92b4-f92233ee063c" class="">6. Conclusion </h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80dd-805f-d57b23254170" class="">Nocturnal heat risk in Phoenix concentrates where social vulnerability intersects thermal-storage hotspots, rather than where any single component peaks alone. The analysis shows that vulnerability becomes the principal differentiating factor once baseline hazard and exposure thresholds are exceeded, explaining the concentration of extreme risk in south and south-central Phoenix. Population-weighted exposure, dominant-driver classification, and Gi* hotspot analysis provide a spatially defensible framework linking mapped risk directly to intervention targeting. Although LST–air temperature divergence, ACS uncertainty, MAUP effects, and unmodelled anthropogenic heat constrain absolute magnitudes, the spatial ordering of high-risk tracts remains robust across all sensitivity tests.</p></div><div style="display:contents" dir="auto"><hr id="366b5a05-ae8a-8053-879a-ff8ac2c3b067"/></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-80bd-966d-f8266b8cf384" class="">Data acknowledgements</h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80f3-bbfc-f3016c927fa3" class="">The following spatial datasets underpin this assessment. All are publicly available; access dates noted where retrieval was through a portal interface.</p></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-804b-9883-c75a58ffbcbc" class="bulleted-list"><li style="list-style-type:disc"><strong>MODIS Aqua MYD11A2 v061</strong> — Land Surface Temperature &amp; Emissivity 8-day L3 Global, 1 km. NASA LP DAAC. Period: 1 May – 30 September 2023. Retrieved via Google Earth Engine.</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-80ed-ad4e-e37d55e145f1" class="bulleted-list"><li style="list-style-type:disc"><strong>VIIRS Black Marble VNP46A2</strong> — daily, BRDF-corrected, atmospheric-corrected, gap-filled DNB radiance. NASA Black Marble. Period: 1 May – 30 September 2023. Retrieved via Google Earth Engine.</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-8005-bcf1-e0efcc67b2e5" class="bulleted-list"><li style="list-style-type:disc"><strong>WorldPop USA 2020 constrained, 100 m</strong> — top-down un-adjusted gridded population, allocated to building-detected pixels (Stevens et al., 2015; Tatem, 2017). Source: <a href="https://hub.worldpop.org/">https://hub.worldpop.org</a>.</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-8082-9ae1-cb093bccfe8e" class="bulleted-list"><li style="list-style-type:disc"><strong>U.S. Census Bureau, American Community Survey 2018–2022 5-Year Estimates</strong> — tables B01003, B01001, B17001, B25034, C24050. Source: <a href="https://data.census.gov/">https://data.census.gov</a>.</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-80c2-a527-f89633f012c8" class="bulleted-list"><li style="list-style-type:disc"><strong>U.S. Census Bureau TIGER/Line 2025</strong> — census tract polygons; TIGER/Line 2024 — places polygons (Phoenix boundary). Source: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html</a>.</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-8077-af9d-ffe6a2c82fb9" class="bulleted-list"><li style="list-style-type:disc"><strong>NLCD 2021</strong> — Tree Canopy Cover (USFS) and Imperviousness (USGS) CONUS rasters. Source: USGS / Multi-Resolution Land Characteristics Consortium (<a href="https://www.mrlc.gov/">https://www.mrlc.gov</a>).</li></ul></div><div style="display:contents" dir="auto"><ul id="366b5a05-ae8a-80f8-adf1-e5035d89dabb" class="bulleted-list"><li style="list-style-type:disc"><strong>ESA WorldCover v200, 10 m, 2021</strong> — used in Assignment 1 for rural-reference classification only; not used for residential masking in this assessment (replaced by WorldPop).</li></ul></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8062-badb-d49cbbce482a" class="">Cooling-centre and plantable-parcel layers, where referenced in the recommendations section, are sourced from the Maricopa County Open Data Portal (<a href="https://maricopa.opendata.arcgis.com/">https://maricopa.opendata.arcgis.com</a>).</p></div><div style="display:contents" dir="auto"><hr id="366b5a05-ae8a-8066-8c49-f1b53c3fc0c1"/></div><div style="display:contents" dir="auto"><h2 id="366b5a05-ae8a-802b-98e7-e2dab5ac08a9" class="">References</h2></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80a4-9278-f9fef91dba0c" class="">Akbari, H., Menon, S. and Rosenfeld, A. (2009) &#x27;Global cooling: increasing world-wide urban albedos to offset CO₂&#x27;, <em>Climatic Change</em>, 94(3–4), pp. 275–286.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8078-a36a-ea6b75ecc981" class="">Anderson, B.G. and Bell, M.L. (2009) &#x27;Weather-related mortality: how heat, cold, and heat waves affect mortality in the United States&#x27;, <em>Epidemiology</em>, 20(2), pp. 205–213.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8087-a8de-ef7205a07bba" class="">Anselin, L. (1995) &#x27;Local indicators of spatial association — LISA&#x27;, <em>Geographical Analysis</em>, 27(2), pp. 93–115.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80c5-9573-dbb4dcf3f386" class="">Arnfield, A.J. (2003) &#x27;Two decades of urban climate research: a review of turbulence, exchanges of energy and water, and the urban heat island&#x27;, <em>International Journal of Climatology</em>, 23(1), pp. 1–26.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-806a-a474-fc93be8c99b9" class="">Boterman, W.R. (2021) &#x27;Population density and SARS-CoV-2 pandemic: comparing the geography of different waves in the Netherlands&#x27;, <em>Urban Studies</em>.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80de-959b-c9733ac4a397" class="">Broadbent, A.M., Krayenhoff, E.S. and Georgescu, M. (2021) &#x27;The motley drivers of heat and cold exposure in 21st century US cities&#x27;, <em>Proceedings of the National Academy of Sciences</em>, 117(35), pp. 21108–21117.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80b9-ba4e-c99089de2268" class="">Clark, C. (1951) &#x27;Urban population densities&#x27;, <em>Journal of the Royal Statistical Society. Series A (General)</em>, 114(4), pp. 490–496.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8080-aba5-fd8b62103043" class="">Craig, J. (1980) &#x27;Population density and concentration&#x27;, <em>Population Trends</em>, 19, pp. 12–19.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80b9-8059-dafae8828e98" class="">Cutter, S.L., Boruff, B.J. and Shirley, W.L. (2003) &#x27;Social vulnerability to environmental hazards&#x27;, <em>Social Science Quarterly</em>, 84(2), pp. 242–261.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-801b-83c7-d7cf6c68ccd4" class="">Harlan, S.L., Brazel, A.J., Prashad, L., Stefanov, W.L. and Larsen, L. (2006) &#x27;Neighborhood microclimates and vulnerability to heat stress&#x27;, <em>Social Science &amp; Medicine</em>, 63(11), pp. 2847–2863.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-807a-81c5-c2c9b6492896" class="">Harlan, S.L., Declet-Barreto, J.H., Stefanov, W.L. and Petitti, D.B. (2013) &#x27;Neighborhood effects on heat deaths: social and environmental predictors of vulnerability in Maricopa County, Arizona&#x27;, <em>Environmental Health Perspectives</em>, 121(2), pp. 197–204.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8027-9a1a-e5299c458738" class="">Hayden, M.H., Wilhelmi, O.V., Banerjee, D., Greasby, T., Cavanaugh, J.L., Nepal, V., Boehnert, J., Sain, S., Burghardt, C. and Gower, S. (2017) &#x27;Adaptive capacity to extreme heat: results from a household survey in Houston, Texas&#x27;, <em>Weather, Climate, and Society</em>, 9(4), pp. 787–799.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8032-ad7a-fdbcc52080ff" class="">Hondula, D.M., Davis, R.E., Saha, M.V., Wegner, C.R. and Veazey, L.M. (2015a) &#x27;Geographic dimensions of heat-related mortality in seven U.S. cities&#x27;, <em>Environmental Research</em>, 138, pp. 439–452.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8089-9fca-cfd6228232e6" class="">Hondula, D.M., Balling, R.C., Vanos, J.K. and Georgescu, M. (2015b) &#x27;Rising temperatures, human health, and the role of adaptation&#x27;, <em>Current Climate Change Reports</em>, 1(3), pp. 144–154.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8083-8572-d920df4d4582" class="">Jenerette, G.D., Harlan, S.L., Stefanov, W.L. and Martin, C.A. (2011) &#x27;Ecosystem services and urban heat riskscape moderation: water, green spaces, and social inequality in Phoenix, USA&#x27;, <em>Ecological Applications</em>, 21(7), pp. 2637–2651.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80c2-916a-f9e57c6533f5" class="">Keith, L., Meerow, S. and Wagner, T. (2021) &#x27;Planning for extreme heat: a review&#x27;, <em>Journal of Extreme Events</em>, 6(3–4), 2050003.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-804c-819f-dff1dbe2edfa" class="">Konarska, J., Uddling, J., Holmer, B., Lutz, M., Lindberg, F., Pleijel, H. and Thorsson, S. (2016) &#x27;Transpiration of urban trees and its cooling effect in a high-latitude city&#x27;, <em>International Journal of Biometeorology</em>, 60(1), pp. 159–172.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80ba-bc0e-fea4f25ed38e" class="">Lai, A., Maing, M. and Ng, E. (2019) &#x27;Tree species selection for cooling in subtropical climates: a Hong Kong study&#x27;, <em>Urban Forestry &amp; Urban Greening</em>, 43, 126360.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8054-9339-e904e9b26974" class="">Levin, N., Kyba, C.C.M., Zhang, Q., Sánchez de Miguel, A. <em>et al.</em> (2020) &#x27;Remote sensing of night lights: a review and an outlook for the future&#x27;, <em>Remote Sensing of Environment</em>, 237, 111443.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8000-a5cc-e32ac6714290" class="">Middel, A., Chhetri, N. and Quay, R. (2015) &#x27;Urban forestry and cool roofs: assessment of heat mitigation strategies in Phoenix residential neighborhoods&#x27;, <em>Urban Forestry &amp; Urban Greening</em>, 14(1), pp. 178–186.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80bf-bbc1-c3fc78c14a66" class="">Oke, T.R. (1982) &#x27;The energetic basis of the urban heat island&#x27;, <em>Quarterly Journal of the Royal Meteorological Society</em>, 108(455), pp. 1–24.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80b7-b5e6-e27f8fc50021" class="">Ottensmann, J.R. (2018) &#x27;On population-weighted density&#x27;, <em>SSRN Working Paper</em>.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80aa-913e-cd3cab8f23ed" class="">Park, J., Pankratz, N. and Behrer, A.P. (2021) <em>Temperature, workplace safety, and labor market inequality</em>. IZA Discussion Paper No. 14560. Bonn: IZA Institute of Labor Economics.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-805d-a6fa-ed755a30a33a" class="">Reid, C.E., O&#x27;Neill, M.S., Gronlund, C.J., Brines, S.J., Brown, D.G., Diez-Roux, A.V. and Schwartz, J. (2009) &#x27;Mapping community determinants of heat vulnerability&#x27;, <em>Environmental Health Perspectives</em>, 117(11), pp. 1730–1736.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8046-9bbc-dfccc18989bc" class="">Reisinger, A., Howden, M., Vera, C. <em>et al.</em> (2020) <em>The concept of risk in the IPCC Sixth Assessment Report: a summary of cross-Working Group discussions</em>. Geneva: Intergovernmental Panel on Climate Change.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80f5-ae29-ddbe9bd29e44" class="">Roelofs, C. and Wegman, D. (2014) &#x27;Workers: the climate canaries&#x27;, <em>American Journal of Public Health</em>, 104(10), pp. 1799–1801.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-806c-b597-d6b1be7d9ba4" class="">Sailor, D.J. (2011) &#x27;A review of methods for estimating anthropogenic heat and moisture emissions in the urban environment&#x27;, <em>International Journal of Climatology</em>, 31(2), pp. 189–199.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8001-abee-e2fe6d22ec1a" class="">Spielman, S.E. and Singleton, A. (2015) &#x27;Studying neighborhoods using uncertain data from the American Community Survey&#x27;, <em>Annals of the Association of American Geographers</em>, 105(5), pp. 1003–1025.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80c2-9251-e8efb2f1dc78" class="">Stathopoulou, M. and Cartalis, C. (2007) &#x27;Daytime urban heat islands from Landsat ETM+ and CORINE land cover data: an application to major cities in Greece&#x27;, <em>Solar Energy</em>, 81(3), pp. 358–368.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8033-b7d4-e6a0282b8975" class="">Stevens, F.R., Gaughan, A.E., Linard, C. and Tatem, A.J. (2015) &#x27;Disaggregating census data for population mapping using Random Forests with remotely-sensed and ancillary data&#x27;, <em>PLOS ONE</em>, 10(2), e0107042.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8089-a598-c172df057069" class="">Tate, E. (2012) &#x27;Social vulnerability indices: a comparative assessment using uncertainty and sensitivity analysis&#x27;, <em>Natural Hazards</em>, 63, pp. 325–347.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80c8-be95-c89c69fb0295" class="">Tatem, A.J. (2017) &#x27;WorldPop, open data for spatial demography&#x27;, <em>Scientific Data</em>, 4, 170004.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8087-ac98-daa0b75e63b8" class="">The Nature Conservancy (2021) <em>Economic assessment of heat in the Phoenix Metro Area</em>. deBoer, A., Schwimmer, E., McGregor, A., Adibi, S., Kapoor, A., Duong, S., Love, J., Bonham-Carter, C. and Lindquist, J. Phoenix, AZ: The Nature Conservancy.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8094-902d-d69b9b456fb6" class="">Tuholske, C., Caylor, K., Funk, C., Verdin, A., Sweeney, S., Grace, K., Peterson, P. and Evans, T. (2021) &#x27;Global urban population exposure to extreme heat&#x27;, <em>Proceedings of the National Academy of Sciences</em>, 118(41), e2024792118.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80bb-98d9-c86fdc6f453f" class="">Wan, Z. (2014) &#x27;New refinements and validation of the Collection-6 MODIS Land-Surface Temperature/Emissivity product&#x27;, <em>Remote Sensing of Environment</em>, 140, pp. 36–45.</p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-80a1-9f91-cc0e915cff2c" class="">Zachariah, M., Vahlberg, M., Singh, R. <em>et al.</em> (2023) <em>Extreme heat in North America, Europe and China in July 2023 made much more likely by climate change</em>. World Weather Attribution Initiative. Available at: <a href="https://www.worldweatherattribution.org/">https://www.worldweatherattribution.org</a> (Accessed: 21 May 2026).</p></div><div style="display:contents" dir="auto"><p id="367b5a05-ae8a-806e-b0c2-cab3b36ba3fa" class="">Use of AI Disclosure: AI-based tools were used during the planning and proofreading stages of this assessment to support idea refinement. All spatial analysis, interpretation, written content, figures, methodological decisions and conclusions are the author’s own work. </p></div><div style="display:contents" dir="auto"><p id="366b5a05-ae8a-8075-9a96-d3da5f297f9e" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
